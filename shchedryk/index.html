@@ -425,15 +425,15 @@ const RAMP = new Uint32Array(256), RGB = [];
 /* малювання зерен у картинку w×h: зерно — хрестик із п’яти точок, щільне місце біліє */
 function painter(cv, w, h) {
   cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h), buf = new Uint32Array(im.data.buffer), acc = new Uint32Array(w * h);
-  return function (big) {
+  return function (big, k) {
     acc.fill(0); const W = w - 2.01, H = h - 2.01, z = Math.min(2.4, Math.max(1, 30000 / N));
     if (big) for (let i = 0; i < N; i++) { const p = (py[i] * H + 1 | 0) * w + (px[i] * W + 1 | 0), q = br[i] * z | 0, r = q * .56 | 0; acc[p] += q; acc[p - 1] += r; acc[p + 1] += r; acc[p - w] += r; acc[p + w] += r; }
-    else for (let i = 0; i < N; i++) { const X = px[i] * W, Y = py[i] * H, a = X | 0, b = Y | 0, u = X - a, v = Y - b, q = br[i] * 1.6 * z, p = b * w + a; acc[p] += q * (1 - u) * (1 - v); acc[p + 1] += q * u * (1 - v); acc[p + w] += q * (1 - u) * v; acc[p + w + 1] += q * u * v; }
+    else for (let i = 0; i < N; i++) { const X = px[i] * W, Y = py[i] * H, a = X | 0, b = Y | 0, u = X - a, v = Y - b, q = br[i] * (k || 1.6) * z, p = b * w + a; acc[p] += q * (1 - u) * (1 - v); acc[p + 1] += q * u * (1 - v); acc[p + w] += q * (1 - u) * v; acc[p + w + 1] += q * u * v; }
     for (let p = 0; p < buf.length; p++) { const v = acc[p]; buf[p] = v === 0 ? 0 : RAMP[v > 255 ? 255 : v]; }
     g.putImageData(im, 0, 0);
   };
 }
-const paneEl = $('pane'), glowC = $('glow').getContext('2d'); let paint = null, gw = 0, gh = 0, den, den2, gim, dense = false;
+const paneEl = $('pane'), glowC = $('glow').getContext('2d'); let paint = null, gw = 0, gh = 0, den, den2, gim, dense = false, soft = 1.6;
 function blur(a, b) {
   for (let y = 0; y < gh; y++) for (let x = 0, p = y * gw; x < gw; x++, p++) b[p] = (a[x > 1 ? p - 2 : p] + a[x ? p - 1 : p] + 2 * a[p] + a[x < gw - 1 ? p + 1 : p] + a[x < gw - 2 ? p + 2 : p]) / 6;
   for (let y = 0; y < gh; y++) for (let x = 0, p = y * gw; x < gw; x++, p++) a[p] = (b[y > 1 ? p - 2 * gw : p] + b[y ? p - gw : p] + 2 * b[p] + b[y < gh - 1 ? p + gw : p] + b[y < gh - 2 ? p + 2 * gw : p]) / 6;
@@ -445,11 +445,11 @@ function glow() {
   for (let p = 0, q = 0; p < den.length; p++, q += 4) { let v = Math.log(1 + Math.max(0, den[p] / base - 1.1)) * L; if (v > 1) v = 1; d[q] = 255; d[q + 1] = 128 + 82 * v; d[q + 2] = 44 + 100 * v; d[q + 3] = 205 * v * v; }
   glowC.putImageData(gim, 0, 0);
 }
-function draw() { paint(dense); glow(); }
+function draw() { paint(dense, soft); glow(); }
 function resize() {
   const r = paneEl.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(120, Math.round(r.width * dpr)), h = Math.round(w * AL);
   if (paint && $('sand').width === w) return;
-  paint = painter($('sand'), w, h); dense = dpr > 1.4 || w > 420; gw = Math.ceil(w / dpr / 5); gh = Math.round(gw * AL); $('glow').width = gw; $('glow').height = gh; den = new Float32Array(gw * gh); den2 = new Float32Array(gw * gh); gim = glowC.createImageData(gw, gh);
+  paint = painter($('sand'), w, h); dense = dpr > 1.4; soft = !dense && w > 420 ? 2.3 : 1.6; gw = Math.ceil(w / dpr / 5); gh = Math.round(gw * AL); $('glow').width = gw; $('glow').height = gh; den = new Float32Array(gw * gh); den2 = new Float32Array(gw * gh); gim = glowC.createImageData(gw, gh);
   const n = Math.min(cap0, Math.round(r.width * r.width * AL * .24)); if (n > N) grains(n); if (mode === 'intro') write(); draw(); ticks();
 }
 
@@ -672,7 +672,7 @@ const day = new Date(); $('both').hidden = !(wantSong || store.get('seen') || (d
 (document.fonts ? Promise.all([document.fonts.load('700 60px Lora', 'Щедрик'), document.fonts.load('700 60px Lora', 'seen')]) : Promise.resolve()).catch(() => {}).then(() => { if (mode === 'intro' && !show) { write(); draw(); } });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 160); });
 if (/github\.io$/.test(location.hostname)) { const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://damakren.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.append(s); }
-window.SHCH = { bench: n => { const r = {}, t = (k, f) => { const a = performance.now(); for (let i = 0; i < n; i++) f(); r[k] = +((performance.now() - a) / n).toFixed(2); }; t('paint', () => paint(dense)); t('glow', glow); for (let i = 0; i < N; i++) { px[i] = Math.random(); py[i] = Math.random(); } t('field', () => fieldKeys({ b: 1, a: .3, g: 0 })); t('step', () => step(.0001, 0, .17, 1)); t('freq', () => fieldFreq(300, .03, 1)); return r; }, D: D, state: () => ({ work: +work.toFixed(1), mode, cur, A: Object.assign({}, A), tone, gather, stars: starOn, N, found: found.size, t: show ? show.base + (performance.now() - show.t0) / 1000 : null, cap: cap.textContent }), pitch: pitch, seek: t => { show.au.currentTime = t; show.base = t; show.t0 = performance.now(); }, OWN: OWN, RANGE: RANGE, begin: begin, near: () => { let c = 0; for (let i = 0; i < N; i++) for (const s of D.stars) { const a = px[i] * 2 - 1 - s[0], b = (py[i] * 2 - 1 - s[1]) * AL; if (a * a + b * b < .029) { c++; break; } } return c / N; } };
+window.SHCH = { bench: n => { const r = {}, t = (k, f) => { const a = performance.now(); for (let i = 0; i < n; i++) f(); r[k] = +((performance.now() - a) / n).toFixed(2); }; t('paint', () => paint(dense, soft)); t('glow', glow); for (let i = 0; i < N; i++) { px[i] = Math.random(); py[i] = Math.random(); } t('field', () => fieldKeys({ b: 1, a: .3, g: 0 })); t('step', () => step(.0001, 0, .17, 1)); t('freq', () => fieldFreq(300, .03, 1)); return r; }, D: D, state: () => ({ work: +work.toFixed(1), mode, cur, A: Object.assign({}, A), tone, gather, stars: starOn, N, found: found.size, t: show ? show.base + (performance.now() - show.t0) / 1000 : null, cap: cap.textContent }), pitch: pitch, seek: t => { show.au.currentTime = t; show.base = t; show.t0 = performance.now(); }, OWN: OWN, RANGE: RANGE, begin: begin, near: () => { let c = 0; for (let i = 0; i < N; i++) for (const s of D.stars) { const a = px[i] * 2 - 1 - s[0], b = (py[i] * 2 - 1 - s[1]) * AL; if (a * a + b * b < .029) { c++; break; } } return c / N; } };
 })();
 </script>
 </body>
