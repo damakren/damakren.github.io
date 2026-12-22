@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Щедрик, якого видно</title>
+<meta name="description" content="Ти чув «Щедрика» сотні разів. А бачив? Віконна шибка, пісок і чотири ноти. Заспівай, і шибка покаже твою. You’ve heard this carol a hundred times. Have you ever seen it?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ти чув «Щедрика» сотні разів. А бачив?">
+<meta property="og:description" content="Віконна шибка, пісок і чотири ноти. Заспівай, і шибка покаже твою. The carol you can see.">
+<meta property="og:image" content="https://damakren.github.io/shchedryk/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://damakren.github.io/shchedryk/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="uk" href="https://damakren.github.io/shchedryk/">
+<link rel="alternate" hreflang="en" href="https://damakren.github.io/shchedryk/en/">
+<meta name="theme-color" content="#0e0f2b">
+<link rel="canonical" href="https://damakren.github.io/shchedryk/">
+<style>
+/* Ніч за вікном: індиго, пісок, місячне світло на склі. Одна сміливість — шибка з піском, решта тихо. */
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cg6-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Cormorant;font-weight:600;font-display:swap;src:url(fonts/cg6-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lo4-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lo4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/lo4i-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/lo4i-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(fonts/lo7-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(fonts/lo7-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/ma6-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/ma6-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/ma8-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/ma8-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:dark;--night:#0e0f2b;--dusk:#1b1d4d;--sill:#251f44;--sand:#f6c86e;--light:#ffefcd;--ink:#ece9f7;--dim:#b3b0d6;--edge:#8f97c9;--on:#241604;
+--display:Cormorant,"Iowan Old Style",Georgia,serif;--read:Lora,Georgia,serif;--ui:Manrope,"Segoe UI",Arial,sans-serif;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--gut:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+--pw:min(84vw,calc((100svh - 206px - var(--sat) - var(--sab))/1.5455),560px)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--read);overflow-x:clip;-webkit-tap-highlight-color:transparent;
+background:radial-gradient(90vw 60vh at 50% 14vh,#20225a,transparent 70%),linear-gradient(#121338,#15153f 60vh,var(--sill) 100vh,#1a1738 150vh,var(--night)) no-repeat var(--night)}
+button{font:600 15px/1.2 var(--ui);color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+a{color:var(--sand);text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.go{background:var(--sand);color:var(--on);font:800 17px/1 var(--ui);padding:0 30px;height:54px;border-radius:27px;min-width:168px}
+.go:active{background:var(--light)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@supports not (height:100svh){:root{--pw:min(84vw,calc((100vh - 260px)/1.5455),560px)}.stage{min-height:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;height:calc(48px + var(--sat));padding:var(--sat) var(--gut) 0;max-width:1180px;margin:auto}
+.brand{font:600 21px/1 var(--display);color:var(--sand);margin-right:auto}
+.lang{display:flex}
+.lang button{height:44px;padding:0 10px;color:var(--dim)}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sand);text-decoration-thickness:2px;text-underline-offset:7px}
+</style>
+<header class="bar">
+  <span class="brand" data-t="brand"></span>
+  <div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk">Укр</button><button type="button" data-lang="en">Eng</button></div>
+</header>
+
+<style>
+.stage{display:grid;justify-items:center;padding:4px var(--gut) calc(18px + var(--sab));min-height:calc(100svh - 48px - var(--sat));align-content:start}
+.pane{position:relative;width:var(--pw);aspect-ratio:1/1.5455;border:1px solid var(--edge);border-top-color:#dfe3ff;border-left-color:#c3c9f2;
+background:linear-gradient(156deg,rgba(255,255,255,.05),transparent 34%,rgba(190,205,255,.10) 47%,transparent 58%,rgba(190,205,255,.05) 76%,transparent 84%),#14163e;
+box-shadow:0 0 0 1px rgba(8,8,30,.6),0 26px 60px -18px rgba(4,4,20,.9),0 34px 90px 10px rgba(246,180,90,.10)}
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#glow{mix-blend-mode:screen}
+#stars i{position:absolute;width:0;height:0;opacity:0;transition:opacity 1.6s}
+#stars.on i{opacity:1}
+#stars i::before,#stars i::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;pointer-events:none}
+#stars i::before{background:radial-gradient(closest-side,rgba(255,240,205,.85),rgba(255,214,140,.30) 18%,rgba(255,190,110,.09) 52%,transparent)}
+#stars i::after{background:linear-gradient(90deg,transparent,rgba(255,240,210,.75) 50%,transparent) center/100% 1px no-repeat,linear-gradient(transparent,rgba(255,240,210,.75) 50%,transparent) center/1px 100% no-repeat;animation:tw 3.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes tw{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.sill{position:relative;width:min(100%,460px);text-align:center}
+.cap{margin:0;height:46px;display:grid;place-items:center;font:600 25px/1.05 var(--display);color:var(--light);text-wrap:balance}
+.cap.small{font:400 17px/1.25 var(--read);color:var(--ink)}
+.cap .song{display:grid;gap:2px;font:700 clamp(17px,5.3vw,21px)/1.15 var(--read);color:inherit}.cap .song i{font:400 15px/1.25 var(--read);color:var(--dim)}
+:lang(en) .cap .song b{font-size:clamp(15px,4.5vw,19px)}
+.cap span{color:#8582b4}.cap span.on{color:var(--sand)}.cap span.was{color:#b9b5dd}
+.note{margin:9px 0 0;font:600 13.5px/1.4 var(--ui);color:var(--dim)}
+.tabs{display:flex;justify-content:center}
+.tabs button{height:44px;padding:0 15px;color:var(--dim)}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--sand)}
+.panel{height:108px;display:grid;align-content:center;justify-items:center}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}
+.keys button{height:66px;border:1px solid var(--edge);border-top-color:#dfe3ff;background:rgba(200,210,255,.06);display:grid;align-content:center;gap:3px;font:700 19px/1.1 var(--read);color:var(--light);padding:0;user-select:none;-webkit-user-select:none}
+.keys small{font:600 12.5px/1 var(--ui);color:var(--dim)}
+.keys button.down{background:rgba(246,200,110,.28);border-color:var(--sand)}
+.strip{position:relative;width:100%;height:58px;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.strip canvas{position:absolute;inset:0;width:100%;height:100%}
+.more{display:flex;justify-content:center;gap:6px;min-height:44px}
+.more button{height:44px;padding:0 12px;color:var(--dim);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.more button:hover{color:var(--ink)}
+.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pair .go{padding:0 22px;min-width:0}
+.plain{height:54px;padding:0 16px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.panel .go{height:50px}
+.go.live{background:rgba(246,200,110,.10);color:var(--sand);box-shadow:inset 0 0 0 2px var(--sand),0 0 0 calc(var(--l,0)*9px) rgba(246,200,110,.26)}
+@media (min-width:700px) and (min-height:900px){:root{--pw:min(84vw,calc((100svh - 232px - var(--sat) - var(--sab))/1.5455),620px)}.cap{height:68px;font-size:34px}.cap.small{font-size:20px}.cap .song,:lang(en) .cap .song b{font-size:28px}.cap .song i{font-size:19px}.sill{width:min(100%,540px)}}
+@media (min-width:900px) and (orientation:landscape){
+:root{--pw:min(38vw,calc((100svh - 112px)/1.5455),560px)}
+.stage{grid-template-columns:auto minmax(320px,460px);justify-content:center;align-items:center;align-content:center;gap:clamp(28px,4.5vw,70px);max-width:1180px;margin:auto}
+.cap{height:auto;min-height:92px;font-size:38px}.cap.small{font-size:20px}.cap .song,:lang(en) .cap .song b{font-size:24px}.cap .song i{font-size:18px}}
+@media (orientation:landscape) and (max-height:540px) and (min-width:560px){
+:root{--pw:calc((100svh - 66px - var(--sat) - var(--sab))/1.5455)}
+.stage{grid-template-columns:auto minmax(280px,400px);justify-content:center;align-items:center;gap:36px;padding-top:0}.cap{height:46px;font-size:24px}.cap.small{font-size:17px}.panel{height:98px}}
+@media (max-width:360px){.tabs button{padding:0 10px}.keys button{font-size:17px}}
+</style>
+<main>
+<section class="stage" id="window">
+  <h1 class="vh" data-t="h1"></h1>
+  <div class="pane" id="pane"><canvas id="glow"></canvas><canvas id="sand" role="img"></canvas><div id="stars" aria-hidden="true"></div></div>
+  <div class="sill">
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div id="start"><button type="button" class="go" id="see"></button><p class="note"></p><button type="button" class="plain" id="both" hidden></button></div>
+    <div id="stopbox" hidden><button type="button" class="plain" id="stop" data-t="stop"></button></div>
+    <div id="play" hidden>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="t-voice" aria-controls="p-voice" data-t="tVoice"></button><button type="button" role="tab" id="t-syl" aria-controls="p-syl" data-t="tSyl"></button><button type="button" role="tab" id="t-fin" aria-controls="p-fin" data-t="tFin"></button></div>
+      <div class="panel" role="tabpanel" id="p-voice" aria-labelledby="t-voice"><button type="button" class="go" id="mic" data-t="mic"></button><p class="note" id="micNote" data-t="micNote"></p></div>
+      <div class="panel" role="tabpanel" id="p-res" hidden><div class="pair"><button type="button" class="go" id="card" data-t="card"></button><button type="button" class="plain" id="retry" data-t="retry"></button></div></div>
+      <div class="panel" role="tabpanel" id="p-syl" aria-labelledby="t-syl" hidden><div class="keys" id="keys"></div></div>
+      <div class="panel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden><div class="strip" id="strip" role="slider" tabindex="0" aria-valuemin="128" aria-valuemax="900" aria-valuenow="128"><canvas id="ticks"></canvas></div><p class="note" id="found"></p></div>
+      <div class="more"><button type="button" id="full" data-t="full"></button><button type="button" id="again" data-t="again"></button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.col{width:min(100% - 2*var(--gut),35em);margin-inline:auto}
+section h2{font:600 clamp(33px,8.4vw,46px)/1.05 var(--display);color:var(--light);margin:0 0 .5em;text-wrap:balance;font-variant-numeric:lining-nums}
+#story{padding:64px 0 24px}
+#story .from{font-style:italic;color:var(--dim);margin:-.4em 0 1.9em}
+#text p{margin:0 0 .85em}
+#text .sing{font-style:italic;color:var(--light)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.5em 0 1.7em}
+.figs.one{grid-template-columns:min(58%,240px);justify-content:center}
+.figs canvas{width:100%;aspect-ratio:1/1.5455;border:1px solid #5d649b;border-top-color:#aab1de;background:#14163e;display:block}
+</style>
+<section id="story"><div class="col"><h2 data-t="stTitle"></h2><p class="from" data-t="stFrom"></p><div id="text"></div></div></section>
+
+<style>
+#tray{background:#100f2a;padding:58px 0 50px;margin-top:40px}
+#tray dl{margin:0;display:grid;gap:22px}
+#tray dt{font:800 15px/1.3 var(--ui);color:var(--sand);margin-bottom:4px}
+#tray dd{margin:0}
+#try{padding:58px 0 10px}#origin{padding:46px 0 60px}
+#today{margin:0 0 1em;padding:0 0 0 0;color:var(--light);font-weight:700}
+</style>
+<section id="tray"><div class="col"><h2 data-t="trTitle"></h2><dl id="lot"></dl></div></section>
+<section id="try"><div class="col"><h2 data-t="tryTitle"></h2><p data-t="tryText"></p></div></section>
+<section id="origin"><div class="col"><h2 data-t="orTitle"></h2><p id="today" hidden data-t="orToday"></p><p data-t="orText"></p></div></section>
+
+<style>
+#roads{background:linear-gradient(#1b1a47,#231d43);padding:60px 0 56px}
+.road{padding:26px 0;border-top:1px solid #4a4a86;display:grid;gap:10px}
+.road:last-child{border-bottom:1px solid #4a4a86}
+.road h3{font:600 clamp(26px,6.4vw,32px)/1.12 var(--display);font-variant-numeric:lining-nums;margin:0;color:var(--light);text-wrap:balance}
+.road p{margin:0}.road blockquote{margin:2px 0;font-style:italic;color:var(--ink)}
+.road small{font:600 13.5px/1.4 var(--ui);color:var(--dim)}
+.road nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:6px}
+.road nav a:first-child{background:var(--sand);color:var(--on);font:800 16px/1 var(--ui);text-decoration:none;padding:16px 24px;border-radius:25px}
+.road nav a+a{font:600 15px/1 var(--ui);padding:15px 0}
+footer{padding:40px 0 calc(56px + var(--sab));font:600 14px/1.65 var(--ui);color:var(--dim)}
+footer p{margin:0 0 1em}
+#sheet{position:fixed;inset:0;z-index:9;background:rgba(9,9,30,.975);display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;overflow:auto}
+#sheet img{max-width:min(82vw,420px);max-height:66svh;border:1px solid var(--edge)}
+</style>
+<section id="roads"><div class="col"><h2 data-t="rdTitle"></h2><div id="list"></div></div></section>
+</main>
+<noscript><p class="col">Щоб пісок рухався, увімкни JavaScript. Turn on JavaScript to move the sand.</p></noscript>
+<footer><div class="col"><p data-t="ftBook"></p><p data-t="ftCred"></p></div></footer>
+<div id="sheet" role="dialog" aria-modal="true" hidden><img id="pic" alt=""><p class="note" id="picNote"></p><div class="pair"><button type="button" class="go" id="share" data-t="share"></button><a class="plain" id="down" style="display:inline-grid;place-items:center;font:600 15px var(--ui)" download="Moya_nota.png" data-t="down"></a><button type="button" class="plain" id="shut" data-t="shut"></button></div></div>
+
+<script id="data" type="application/json">{"AL":1.545455,"N":18,"F":[33.28,33.45,75.51,81.34,91.72,107.09,137.45,161.6,184.48,220.21,230.72,239.39,245.46,304.15,305.55,338.07,345.7,392.79,439.12,454.45,455.69,466.91,492.63,504.71,517.69,606.59,613.51,634.72,636.51,674.23,724.21,728.17,747.16,790.93,793.25,804.23,846.57,865.94,885.71,891.72,978.57,1002.15,1011.81,1032.1,1085.41],"C":[3,0,1,0,2,2,3,0,0,1,1,2,3,2,1,0,3,3,0,2,0,2,1,1,0,2,0,3,2,3,0,1,3,1,2,1,0,2,1,3,3,0,1,0,2],"S":[1.99531,1.98728,1.97585,1.98536,1.84025,1.86186,1.92473,1.91212,1.84137,1.51443,1.4,1.86024,1.93632,1.70911,1.87852,1.73013,1.65146,1.76647,1.79011,1.43897,1.40484,1.1705,1.29794,1.40315,1.77951,1.65426,1.30639,1.41944,1.26594,1.26696,1.49085,1.7055,1.68002,1.058,1.27563,1.43438,1.35207,1.25759,1.33748,1.51783,1.2405,1.31283,1.33434,1.11925,1.27075],"V":"AYBCArH///8AAAAAAAAAAAAAbAhmAAEA//8AAAAAAAAAAAAAFv8UAAIAAAAAAAAAAAAAAAAA+P///wEAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ9iIA/v8AAAAAAAAAAAAAAAD/fzMBKQACAAAAAAAAAAAAAAAAAIn1sf/0////AAAAAAAAAAAAAAAAzwAIAAAAAAAAAAAAAAAAAAAAAAD8/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKP9GwD//wAAAAAAAAAAAAD/fwL60gAHAAAAAAAAAAAAAAAp7en/2/8BAAAAAAAAAAAAAABsAub//f8AAAAAAAAAAAAAAAD7/wMA/////wAAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP9/Q/XVAPz/AAAAAAAAAAAAAHYJ9wHS/wgAAAAAAAAAAAAAAAAATPpIANf/AwAAAAAAAAAAAAAAAACpACUA9/8AAAAAAAAAAAAAAAAAAPP/BAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAudAFA6//AQAAAAAAAAAAAAAA/39zBk4AEQABAAAAAAAAAAAAAAAe5tT+5P/5/wAAAAAAAAAAAAAAAD0DEQAJAAAAAAAAAAAAAAAAAAAA1v/9/wAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAADcD+BQAAAAAAAAAAAAAAddKmChH/CQD//wAAAAAAAAAAAACVDAz/ZwD+/wAAAAAAAAAAAAAAAED+w/8IAAEAAAAAAAAAAAAAAAAAHAD7/wAAAQAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4ICvihAPX/AAAAAAAAAAAAAP9/UvghARUAAgAAAAAAAAAAABzfGwGY//v/AAAAAAAAAAAAADcFyf8IAP//AAAAAAAAAAAAALr/BQAAAP//AAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqwINAP3/AQAAAAAAAAAAAAAANQMBgDcQ+/0EAP//AAAAAAAAAAAHFXcboP1gAP7/AAAAAAAAAAAAAOv5DPyQAPT///8AAAAAAAAAAAAAAwH1/wgAAwAAAAAAAAAAAAAAAADs//j///8AAAAAAAAAAAAAAAAAAAEA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSBF79SwD7/wAAAAAAAAAAAADoCqkWKPuJAP3/AAAAAAAAAAAAAP9/Nv6PAQ4ABQAAAAAAAAAAAAAAWtFb/2D/7v/+/wAAAAAAAAAAAADCCFQAFgADAAAAAAAAAAAAAAAAAC7/+v/+/wAAAAAAAAAAAAAAAAAADgABAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGA+RnA/CoA/v8AAAAAAABKDAP0ngHN/wMAAAAAAAAAAADnYsr5MAEWAAQAAAAAAAAAAACM230Bov/s////AAAAAAAAAABaB4j/IQAAAAAAAAAAAAAAAABS/wUAAAAAAAAAAAAAAAAAAAANAP//AQAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNx6+Y9A9P/AgAAAAAAAAByFQ/19QDx/wEAAAAAAAAAAAD/f+n52ABAAAQAAAAAAAAAAAByygEDIP/u////AAAAAAAAAABOC3z/HAACAAAAAAAAAAAAAADe/hMA/P///wAAAAAAAAAAAAAWAAAAAQAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHIL5fuYAPj/AQAAAAAAAAAAAIj8/39369UCAwACAAAAAAAAAAAATPsX1ZIFEv8BAAAAAAAAAAAAAADcAf0Hxf4hAAAAAQAAAAAAAAAAAJ7/nf8OAPv///8AAAAAAAAAAAAACgANAAAAAAD//wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmAv9/+uPFA87/AgAAAAAAAABDBIT0RwK//wQAAAAAAAAAAAAS9Q8CVv8RAP//AAAAAAAAAAAAAzMA4/8FAAAAAAAAAAAAAAB+/xwA9v8AAAAAAAAAAAAAAAAMAAMA//8AAAAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYDr/kXAd3/AgAAAAAAAAAAALQcPgaM/UgA//8AAAAAAAAAAAAA/3+1AdoBLAAMAAEAAAAAAAAAAAC8ujv+DP/T//j///8AAAAAAAAAAMURnAA5AA0AAQAAAAAAAAAAAAAAif3q//j///8AAAAAAAAAAAAAAAA8AAIAAQAAAAAAAAAAAAAAAAAAAPz/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFECwv8DAAEAAAAAAAAAAAC0+AGAXh89+0AA/P8AAAAAAAAy+YseOfn3APL/AQAAAAAAAAAnCGD7XQHZ/wIAAAAAAAAAAACL/ev/FAD//wAAAAAAAAAAAABkAOb/BwABAAAAAAAAAAAAAAD2//3/AAAAAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0BzgTd/isA/f8AAAAAAAAAAFYAEOS7CW3+FwD9/wAAAAAAAAAA2wMBgCsXufzr//v/AAAAAAAAAACjAAM9HfarAQkAAQAAAAAAAAAAAFP/ePF3Aqj/AAD//wAAAAAAAAAANAB5AcD/CgACAAAAAAAAAAAAAAD5/9z/BQD//wAAAAAAAAAAAAAAAAEAAQD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIABewhE+9AA7P8BAAAAAAAAABAjH+r4A3j/CAAAAAAAAAAAAP9/9/xhAHMACAABAAAAAAAAAI+2sAMN/8j/+v8AAAAAAAAAAOkT2f5MAAsAAQAAAAAAAAAAACf9KgD2//7///8AAAAAAAAAAEkA/P8BAAAAAAAAAAAAAAAAAPv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFcBnQwu++kA7v8BAAAAAAAAAFMM/39z3PwFs/8GAAAAAAAAAHsKPs6UDO/9HgD//wAAAAAAAIH1Egod/V8A+/8BAAAAAAAAAJADbv8fAPr/AAAAAAAAAAAAAGL/IwD4//////8AAAAAAAAAABMAAQABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASPUBgBUuaPfNAPL/AQAAAAAAAABm/n75KwKS/woA//8AAAAAAADECk3+hf9aAOf/AwAAAAAAAAAAAJwfHQYA/4gA9f8CAAAAAAAAAAAA4el+/c///f/1////AAAAAAAAAAAOB50A+f8SAAEAAAAAAAAAAAAAAL3+6f/6/wAAAAAAAAAAAAAAAAAAJwACAAAAAAAAAAAAAAAAAAAAAAD9/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQC/9/9tGyCDH/DgD//wAAAADbAvXgjv/4AXP/CwD//wAAAAAAAPYE5qV3Eur8CgD3/wAAAAAAAAAAQflAN1j2WAEiAAIAAAAAAAAAAAC+At3vNgNy/wIA//8AAAAAAAAAAGH/WAKZ/wsAAgAAAAAAAAAAAAAAFwC//w4A/f8AAAAAAAAAAAAAAAD+/wQA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB5+o/PyhJe/FsA+v8AAAAAAAAO/MT+2A1Z/KAA9P8BAAAAAAAAAInKfPvB/rMAzP8DAAAAAAAAAAAAAYCP/oL9yv/m//3/AAAAAAAAAAADY3wChQFdABUAAwAAAAAAAAAAAKPe8P6C/+H/+v///wAAAAAAAAAARwY4ABYABgABAAAAAAAAAAAAAAA0//j//f///wAAAAAAAAAAAAAAABIAAQAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAACEQoX8az4cJFf8QAP//AAAAAEgB4C8B5PoGFf8ZAP//AAAAAAAAcP3/f7rpZgJpAAQAAQAAAAAAAAAS+z+oihD9/PD/+v8AAAAAAAAAAA4D4BpC+60ACQABAAAAAAAAAAAAHv/X+84A2//9////AAAAAAAAAAAmAHgA7v8DAAAAAAAAAAAAAAAAAPz/+P8CAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAGED/vsFAdn/AwAAAAAAAACYBH3xAAH6/+v/AQAAAAAAAAALNEauBxcY/DYA/P8AAAAAAAD/f1Qft/ZeAvr/BAAAAAAAAADym8f8NQEt//X//f8AAAAAAABaIsL+TAAsAAQAAAAAAAAAAAB3+U0A7f/6////AAAAAAAAAADYAPP/AwABAAAAAAAAAAAAAADs/wEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAKIAnQPk/jIA/P8AAAAAAADb+QHe/g7u/EQA+v8AAAAAAAB32gGA9CfJ+E8A9v8AAAAAAABXyVFLreqcA8n/AwAAAAAAAAA5MW/qWwZC/xQA//8AAAAAAAAK7gMDKv8NAP7/AAAAAAAAAACNA4z/HgAAAAIAAQAAAAAAAACG/wgA/f///wAAAAAAAAAAAAALAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAM3/d/wyAcr/BAAAAAAAAAAAAAwAbhH/fzHOFQoI/xIA//8AAAAAdAWY+1fhhAu9/TgA/P8AAAAAAABQBzz3HAbf/WEA9/8BAAAAAAAAAFb3fQRT/+D/CQAAAAAAAAAAAAAAjwPb/nEA5v8CAAAAAAAAAAAAAAAy/yoA/f/9/wAAAAAAAAAAAAAAAB4A/P8DAAAAAAAAAAAAAAAAAAAA/f8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKQKzCk37EwHj/wIAAAAAAAAA0P1RFv9/xsp9C+H+FwD//wAAAADF9/P4q8xrFKr7bQD4/wAAAAAAAADvOPq7Cn372wDq/wIAAAAAAAAAuQ/qA03/NgD//wIAAAAAAAAAAADN+eT+PwDe//////8AAAAAAAAAAGQBNAAEAAEAAAAAAAAAAAAAAAAAyv/6/wEAAAAAAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAAAAAAAAAAAAAA2/9kBIT87gDd/wMAAAAAAAAA5v9VDGEGN/qKAc7/BQAAAAAAAACO/qlF++QWBk3/HAAAAAAAAAAAAJr7/3+V6V4CggAJAAMAAAAAAAAAVwKLjSwWefy4//P///8AAAAAAACS/+oqkPdXARIABAABAAAAAAAAAPn/Yfe0Abv/+//+/wAAAAAAAAAABQAyAcX/CgABAAAAAAAAAAAAAAD//+P/BgD//wAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAgwDxAe74pQJ5/xAA//8AAAAAcQNsNcbrCgS+/wgAAAAAAAAAPAL/f2LWjwe3/wwAAQAAAAAA6O0iowwdWvo2APj/AAAAAAAA6gxsHZb2ywHt/wQAAAAAAAAAcPua+2cBs///////AAAAAAAA/ACEANf/CgD//wAAAAAAAAAA2//5/wMAAAAAAAAAAAAAAAAAAwABAAAAAQAAAAAAAAAAAAAAAACGAp0H/fmcAcT/BgAAAAAAAABaDbAGdhl189gCsv8GAAAAAAAAALNPpAEU85kF5v4jAP7/AAAAAAAAf3TLAX4FBv9nAP//AgAAAAAAAAABgLr8qP2A/9L/+f///wAAAAAAANg2uAHpADwAEgACAAAAAAAAAAAAzPKN/8//8P/8////AAAAAAAAAAAdAhQACAADAAEAAAAAAAAAAAAAAMz//v///wAAAAAAAAAAAAAAAAAAiACH/uHo+Am9/UYA+v8AAAAAphDCBUn43gG//wYAAAAAAAAAjlKlBSf9wAAXAAMAAQAAAAAAyXA97hwF0v8aAAQAAQAAAAAAAYBPDHz8sv/Z//z/AAAAAAAA+jen+ysBOQAMAAIAAAAAAAAAXPL8ALz/8//8////AAAAAAAANgLZ/woAAwABAAAAAAAAAAAAyf8EAP//AAAAAAAAAAAAAAAAAADR/w7+AAAoAPP/AgAAAAAAAADh/4MHwSAM8NwDlP8KAAAAAAAAAJX+kRv/f3PGKQ20/h0A//8AAAAAhv8h9di0JyC3+LoA8f8BAAAAAAAu+/X7uxQO9+QBz/8FAAAAAAAAAAYEwgNb/fAAz/8FAAAAAAAAAAAAaf7m/n4A1P8EAP7/AAAAAAAAAABfADYA+v8CAAAA//8AAAAAAAAAAPH/+v8CAAAAAAAAAAAAAAAAAAAAAgABAAAAAAAAAAAAAAAAAAAAAAAAACHjAYBKRTrudwLE/wQAAABZ/6z+O/ocAy7/HQD9/wAAAADF/lMCB/7XAMj/CAD//wAAAACNAdsGCP3pANf/BgAAAAAAAAARBR37QQH6//P/AgAAAAAAAAD++8ABU/8pAPn/AAAAAAAAAAB+AaX/EwAEAP//AAAAAAAAAACs/w0A+v8BAAAAAAAAAAAAAAANAP7/AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAABiALwe/3+fuUwScf0/APz/AAAzA7//vfMaBoj+MwD7/wAAAAB4CPoBEAH9/lsA9P8BAAAAAAD0BSn58QIU/y0A+/8BAAAAAABt890DFP/n/wkA/v8AAAAAAADRBtP+dQDq/wYAAAAAAAAAAAAG/kAA9P/7/wAAAAAAAAAAAABeAPf/BAAAAAAAAAAAAAAAAAD2/wEAAAAAAAAAAAAAAAAAAAAAAMb99vAlCXv9YgD2/wEAAADv/jQIwlxWz4UMQ/4rAP3/AAAw+meqQAxLBJv9UwD2/wAAAAAz9wGAyC2x9pcA4v8AAAAAAADJCHZ+L9b5B9H/DgABAAAAAABO/MLNAxGv/CcA+f8AAAAAAADOAGcKjvykAP7/AgAAAAAAAADe/3v+hADl/wEAAAAAAAAAAAAEACUA9P8CAAAAAAAAAAAAAAAAAP3/AQD//wAAAAAAAAAAAAAAACsBOQJd+hsCkf8NAP//AAAAAJn/XxWy+vj98ADY/wUAAAAAAAAAnf3gUmLgEgjf/jIA//8BAAAAAAAB/E9nuvELAO0AAQAFAAAAAAAAAO8DAYCuGIf8d//s//3/AAAAAAAAe/4hOwD03AEsAAgAAQAAAAAAAABPAAzxEQOF//b//f///wAAAAAAAPb/hQJ7/xYAAgAAAAAAAAAAAAAAAQDA/w0A/v8AAAAAAAAAAAAAAAAAAO3+kf0cAcP/BgAAAAAAAAB0AdMn/39rttUTLf1HAPv/AAA9AjMVmdQKFDb7rgDw/wEAAAC1+ywsvPXi/7EA6v8DAAAAAAC58FLS1Q9//DAA9v8AAAAAAAA8Dm4S+vkfAQIAAgABAAAAAAD8+T/8XgGn/wIA/v8AAAAAAACEAYgA1v8KAAAAAAAAAAAAAAC+//X/BQD+/wAAAAAAAAAAAAAHAAEAAAAAAAAAAAAAAAAAAAAAAF//ef+nA2T+YQDz/wEAAAAAAHX+if7S/SgFHP5kAPT/AQAAAAAAAeek/X79VAJo/xAA/v8AAAAAAACbqVL9pgN3/XMA6P8AAAAAAAAAAOuxbP1y/J0Ap/8AAP7/AAAAAAAA/3+YBG8CgwBEAA0AAgAAAAAAAACDu2P96P6k/9//+v///wAAAAAAAF4UzgBOAB0ACQACAAAAAAAAAAAABfzX//H/+v/+/wAAAAAAAAAAAAB1AAUAAgABAAAAAAAAAAAAAAAAAAAASgHkAvj6CQKR/w8A//8AAAAApv/wDgk65+GSByr/FgD//wAAAACf/joh/3+NwpwOlv4kAP//AAAAAA4B2++Fl8MvoPQhAeX/AQAAAAAAY/wS/NckWO/AA53/CgAAAAAAAADOAisFTfm8Amj/DgD//wAAAAAAAN/+Rf4dAZf/EgD8/wAAAAAAAAAARgBcAOX/CQAAAAAAAAAAAAAAAAD3//b/BAAAAAEAAAAAAAAAAAAAAAAAgf31+skEZv5LAPf/AQAAAFD9M/rY9HAJB/2BAPL/AQAAABPkXQFlDbj5iwHI/wUAAAAAAByoVgKH/HYBXv8MAP3/AAAAAJu1jAoW/d7/9P/6////AAAAAP9/dfRAA4MAMQAJAAEAAAAAABe6dAV+/q3/5//8////AAAAABMVdP5rABoABwACAAAAAAAAANX7SwDs//r//v8AAAAAAAAAAHsA9/8CAAAAAAAAAAAAAAAAAEEAngOmCmX56gG2/wgA//8AANMBqCX/f0+0DxXz/FAA+/8AALkBmuw4zfgdt/cyAeH/AgAAAG/+mvq0DF/5tQHB/wYAAAAAAAT7QgdQ/XAA9/8CAAAAAAAAAGwEDv08Aa//DAD+/wAAAAAAADT+twDS////AAD//wAAAAAAAG8A4/8NAP7/AAAAAAAAAAAAAPH/AwAAAAAAAAAAAAAAAAAAAEsAPALZAz/7ygGk/wwA//8AAKcCLxz4/Vj7DQKo/wsA//8AAL0G01QU1/0KcP5FAPz/AQAAAHkEZFvA4jYEUwAAAAQAAAAAALLzAYBjLF73JADq//7/AAAAAFcI1T4B6kwE4v8LAAEAAAAAAPn8i+/JBdv+BgD8////AAAAALgA5AL9/jQA//8AAAAAAAAAAOj/tv8bAPz/AQAAAAAAAAAAAAAAo/9N/sb2rQVQ/kgA+P8BAAAA7v+bA8z8jvgvBNX+LgD7/wAAAAAL/84dMu/wA1j/FwD+/wEAAAAAANr80FS12pAL//1SAP3/AQAAAAAA5PzeRl4CD/ouAtr/CQAAAAAAAAA/BQGArxTE/tj+7v/5////AAAAACH9NEjm8dQBZQANAAMAAAAAAAAA3wC76ZAEVf/p//v///8AAAAAAADU/4IEDv8lAAUAAQAAAAAAAAAAAAUAeP8dAPz/AAAAAAAAAAAAAAAAAACY/9X9vQDu//v/AQAAAAAA9QD5Cw4hX+p+BgD/HAD+/wAAoQNZK/9/1q9NF4/8XgD6/wAADAS85I6z4i6A8v4Byv8EAAAALQBvADQW7PKjA3j/DwD//wAA9/jNBDL8ZQGj/w0A//8AAAAAhAXZ/SEBqf8SAP3/AAAAAAAA3f2WANj/////////AAAAAAAAhADn/wsA//8BAAAAAAAAAAAA7/8DAAAAAAABAAAAAAAAAAAAAACG//L5ffQ6CGP9dgDy/wEAAADu/64ETgzH7pIHL/5JAPj/AQAAADH/iBguT6HVmAry/h0AAAAAAAAAgf6cKCpvS8fcDbX+JgAAAAAAAADCAUzuAYCTPerwdQHa/wEAAAAAAEL9pPSdOTrlPwZW/xEAAAAAAAAABQKQC8nx/gWz/iIA/f8AAAAAAAAn/8z7twL7/jIA+P8AAAAAAAAAADkA8QCj/x4A/f8BAAAAAAAAAAAA+P/j/wsA/v8BAAAAAAAAAAAAAAAAADL/BO00zpwk9vM2Arn/BgAAAJEFoAChAFv9mAD1//v/AQAAAAAAfyb4AYgAlf8XAAEAAQAAAAAAAACnWusEm//5ADsA9v8HAAAAAAAAAN8stwOGAZL/aADy/wQAAAAAAAAAAYBt+Cv+O/+6/+j//f///wAAAABxVLQEEgGGADsACwADAAAAAAAAADbjc/6j/87/8f/8////AAAAAAAA0QRBAA8ACAADAAAAAAAAAAAAAAA=","intro":{"ev":[[2.45,"b",1.0,1.22],[3.81,"a",1.0,1.22],[5.17,"b",1.0,1.22],[6.53,"g",1.0,1.22],[8.01,"b",1.0,0.31],[8.351,"a",0.84,0.15],[8.521,"b",0.84,0.15],[8.692,"g",0.91,0.31],[9.033,"b",1.0,0.31],[9.374,"a",0.86,0.15],[9.544,"b",0.86,0.15],[9.715,"g",0.93,0.31],[10.055,"b",1.0,0.31],[10.396,"a",1.0,0.15],[10.567,"b",1.0,0.15],[10.737,"b",0.48,0.31],[10.737,"g",1.0,0.31],[11.078,"b",1.0,0.31],[11.419,"a",1.0,0.15],[11.59,"b",1.0,0.15],[11.76,"b",0.49,0.31],[11.76,"g",1.0,0.31],[12.101,"b",1.0,0.31],[12.442,"a",1.0,0.15],[12.612,"b",1.0,0.15],[12.783,"b",0.51,0.31],[12.783,"g",1.0,0.31],[13.124,"b",1.0,0.31],[13.124,"g",0.59,0.15],[13.465,"a",1.0,0.15],[13.635,"b",1.0,0.15],[13.805,"b",0.53,0.31],[13.805,"g",1.0,0.31],[14.146,"g",0.61,0.31],[14.487,"g",0.5,0.15],[14.658,"g",0.5,0.15],[14.828,"g",0.55,0.31],[15.169,"g",0.61,0.31],[15.51,"g",0.5,0.15],[15.68,"g",0.5,0.15],[15.851,"g",0.55,0.31],[16.021,"b",0.5,0.15],[16.192,"g",0.6,0.31],[16.533,"g",0.5,0.15],[16.703,"g",0.5,0.15],[16.874,"g",0.54,0.31],[17.215,"g",0.56,0.31],[17.215,"g",0.56,0.31],[17.555,"g",0.46,0.15],[17.555,"g",0.46,0.15],[17.726,"g",0.46,0.15],[17.726,"g",0.46,0.15],[17.896,"g",0.5,0.31],[17.896,"g",0.5,0.31],[18.237,"b",1.0,0.31],[18.578,"a",0.9,0.15],[18.749,"b",0.9,0.15],[18.919,"g",0.98,0.31],[19.26,"b",1.0,0.31],[19.601,"a",0.86,0.15],[19.771,"b",0.86,0.15],[19.942,"g",0.93,0.31],[20.283,"b",0.98,0.31],[20.624,"a",0.81,0.15],[20.794,"b",0.81,0.15],[20.965,"g",0.88,0.31],[21.305,"b",0.92,0.31],[21.646,"a",0.76,0.15],[21.817,"b",0.76,0.15],[21.987,"g",0.82,0.31],[22.328,"g",0.32,1.05],[23.402,"b",1.0,0.38],[23.823,"a",1.0,0.23],[24.078,"b",1.0,0.26],[24.363,"g",0.45,0.59],[24.363,"g",1.0,0.59]],"fast":8.01,"star":18.237,"end":25.02,"bar":1.0227,"slow":[2.45,1.36],"len":31},"full":{"ev":"b3c,a5f,b71,g83,ba6,ac9,bdb,ged,b110,a133,b145,g156,b17a,a19d,b1af,g1c0,b1e4,g1e4,a207,b218,g22a,b24d,a271,b282,g294,b2b7,a2db,b2ec,g2fe,b321,a344,b356,g368,b38b,g38b,a3ae,b3c0,g3d2,b3f5,a418,b42a,g43c,b45f,a482,b494,g4a5,b4c9,a4ec,b4fe,g50f,b533,g533,a556,g556,b568,g568,g579,g579,b59c,g59c,a5c0,g5c0,b5d1,g5d1,g5e3,g5e3,b606,g606,a62a,g62a,b63b,g63b,g64d,g64d,b670,g670,a694,g694,b6a5,g6a5,g6b7,g6b7,b6da,a6fd,b70f,b721,g721,b744,a767,b779,b78b,g78b,b7ae,a7d1,b7e3,b7f4,g7f4,b818,g818,a83b,b84d,b85e,g85e,g882,g8a5,g8b7,g8c8,g8ec,g90f,g920,g932,b944,g955,g979,g98a,g99c,g9bf,g9bf,g9e3,g9e3,g9f4,g9f4,ga06,ga06,ga5e,aa70,ba81,bada,gada,gb32,gb32,ab44,ab44,bb55,bb55,bbad,gbad,bbd1,abf4,bc06,gc17,bc3b,ac5e,bc70,gc81,bca4,acc8,bcd9,gceb,bd0e,ad32,bd43,gd55,bd78,ad9c,bdad,gdbf,bde2,ae05,be17,ge29,be4c,ae6f,be81,ge93,beb6,aed9,beeb,gefc,bf20,gf20,af43,bf55,gf66,bf8a,afad,bfbf,gfd0,bff4,a1017,b1028,g103a,b105d,a1081,b1092,g10a4,b10c7,g10c7,a10eb,b10fc,g110e,b1131,a1154,b1166,g1178,b119b,a11be,b11d0,g11e2,b1205,a1228,b123a,g124c,b126f,g126f,a1292,g1292,b12a4,g12a4,g12b5,g12b5,b12d9,g12d9,a12fc,g12fc,b130e,g130e,g131f,g131f,b1343,g1343,a1366,g1366,b1378,g1378,g1389,g1389,b13ac,g13ac,a13d0,g13d0,b13e1,g13e1,g13f3,g13f3,b1416,a143a,b144b,b145d,g145d,b1480,a14a4,b14b5,b14c7,g14c7,b14ea,a150d,b151f,b1531,g1531,b1554,g1554,a1577,b1589,b159b,g159b,g15be,g15e1,g15f3,g1604,g1628,g164b,g165d,g166e,b1680,g1692,g16b5,g16c7,g16d8,g16fc,g16fc,g171f,g171f,g1730,g1730,g1742,g1742,g179a,a17ac,b17be,b1816,g1816,g186e,g186e,a1880,a1880,b1891,b1891,b18ea,g18ea,b190d,a1930,b1942,g1953,b1977,a199a,b19ac,g19bd,b19e1,a1a04,b1a16,g1a27,b1a4b,a1a6e,b1a7f,g1a91,g1ab4,g1b1e,g1b88,b1bf2,a1c1c,b1c35,g1c51,g1c51","star":64.129,"end":73.14,"len":76.74,"bar":1.059,"bars":[0.6,1.659,2.718,3.776,4.835,5.894,6.953,8.012,9.071,10.129,11.188,12.247,13.306,14.365,15.424,16.482,17.541,18.6,19.659,20.718,21.776,22.835,23.894,24.953,26.012,27.071,28.129,29.188,30.247,31.306,32.365,33.424,34.482,35.541,36.6,37.659,38.718,39.776,40.835,41.894,42.953,44.012,45.071,46.129,47.188,48.247,49.306,50.365,51.424,52.482,53.541,54.6,55.659,56.718,57.776,58.835,59.894,60.953,62.012,63.071,64.129,65.188,66.247,67.306,68.365,69.424,70.482,71.541]},"stars":[[-0.753,0],[0.753,0],[-0.34,0],[0.34,0],[-0.375,-0.676],[-0.375,0.676],[0.375,-0.676],[0.375,0.676],[-0.766,-0.845],[-0.766,0.845],[0.766,-0.845],[0.766,0.845]],"qr":{"uk":["11111110111000101110001111111","10000010100010001111001000001","10111010100011101011101011101","10111010011100111110001011101","10111010111010101011001011101","10000010011010000000001000001","11111110101010101010101111111","00000000011101100011100000000","10011111101101000100010010111","01111101010101110111000110110","01001110011111010110111010100","01100101000001011100110111001","10010110111001010001001100001","10011001000101111110011111111","11101010111101011101111110101","01000101010110000000100100101","00001111010010110011100101000","10000001011111110011100010110","11001111100100010001001011001","11001000000000101000010011100","11110011101001111101111111110","00000000111100110000100011000","11111110110100110011101011000","10000010101110101101100010011","10111010111001101001111111001","10111010110001011111010000001","10111010000101010010110110111","10000010011000011010010011101","11111110101100010000111010000"],"en":["11111110010101111011001111111","10000010110010111001101000001","10111010001010011010001011101","10111010000100100001101011101","10111010111000110111001011101","10000010011111111011001000001","11111110101010101010101111111","00000000000111110101000000000","10101010010001010101100010010","11101100110010001000111001001","11101011010011001010100110111","01110101110101000111101100010","10110110010001100100011001011","00000001100010001000101001001","01100010110001001100001111011","11011000101101111111011011010","10100010101100101111111001011","01000001000111001000111001101","10000111101100100100011110011","01111000001001011110100101010","10001110101000101100111110000","00000000110010001111100010111","11111110010001001111101011011","10000010011000010110100011010","10111010101110011100111110000","10111010000000001001100110111","10111010101101000011000111001","10000010000101000101101100010","11111110100001001100100110011"]}}</script>
+<script>/* Усі слова сторінки двома мовами. */
+window.TX = {
+uk: {
+  doc: 'Щедрик, якого видно', brand: 'Щедрик, якого видно', h1: 'Ти чув «Щедрика» сотні разів. А бачив?',
+  sand: ['Ти чув', '«Щедрика»', 'сотні разів.', 'А бачив?'],
+  pane: 'Віконна шибка з піском. Пісок складається у фігури під ноти «Щедрика».',
+  see: 'Побачити', seeNote: '31 секунда, зі звуком', stop: 'Спинити',
+  syl: ['Щед-', 'рик, ', 'щед-', 'рик…'], notes: { b: 'сі♭', a: 'ля', g: 'соль' },
+  c1: 'Кожна нота малює лінії.', c2: 'А вся пісня?', c3: 'Дванадцять зір.', c4: 'Там, де мовчать усі ноти зразу.',
+  yours: 'А яка твоя нота?',
+  tVoice: 'Голосом', tSyl: 'Складами', tFin: 'Пальцем',
+  mic: 'Заспівати', micNote: 'Тягни одну ноту: «а-а-а». Звук нікуди не йде.',
+  micStop: 'Досить', listen: 'Слухаю. Тягни одну ноту.', quiet: 'Не чую. Ближче й голосніше.', up: 'Трохи вище…', down2: 'Трохи нижче…', hold: 'Є! Тримай…',
+  nomic: 'Тут мікрофон недоступний. Відкрий сторінку в Chrome або Safari: меню ⋯, «Відкрити у браузері».', denied: 'Без мікрофона шибка тебе не почує. Дозволь доступ і спробуй ще раз.',
+  res: 'Твоя нота: ', card: 'Моя картка', retry: 'Ще раз',
+  sylHint: 'Повільно — лінії. Швидко — зорі.',
+  finHint: 'Веди пальцем повільно й шукай її ноти.', found: (a, b) => a ? `Знайдено ${a} з ${b}` : 'Де шибка озветься, там її власна нота.', finLabel: 'Висота звуку',
+  full: 'Увесь «Щедрик» зі словами', again: 'Від початку', fullNote: '77 секунд. Співай разом',
+  song: ['Щед|рик, |щед|рик, |щед|рі|воч|ка,', 'при|ле|ті|ла |лас|ті|воч|ка,', 'ста|ла |со|бі |ще|бе|та|ти,', 'гос|по|да|ря |ви|кли|ка|ти:', '«Вий|ди, |вий|ди, |гос|по|да|рю,', 'по|ди|ви|ся |на |ко|ша|ру:', 'там |о|веч|ки |по|ко|ти|лись,', 'а |яг|нич|ки |на|ро|ди|лись.', 'В те|бе |то|вар |весь |хо|ро|ший,', 'бу|деш |ма|ти |мір|ку |гро|шей.', 8, 9, 'Хоч |не |гро|ші, |то |по|ло|ва,', 'в те|бе |жін|ка |чор|но|бро|ва.', 12, 'в те|бе |жін|ка |чор|но|бро|ва».'], mean: null,
+  names: ['до', 'до♯', 'ре', 'мі♭', 'мі', 'фа', 'фа♯', 'соль', 'ля♭', 'ля', 'сі♭', 'сі'],
+  cardMy: 'Моя нота — ', cardYour: 'А яка твоя?', cardIn: 'Так її малює віконна шибка',
+  share: 'Поділитися', down: 'Зберегти', shut: 'Закрити', picNote: 'Або натисни на картку й утримуй, щоб зберегти.', file: 'Moya_nota.png',
+
+  stTitle: 'Смичок без скрипки', stFrom: 'Ніч із книжки, яка ще пишеться',
+  story: [
+    'Останнього вечора року сніг застав мене на краю села. У крайній хаті світилося вікно, та й те без шибки: замість неї стирчала подушка.',
+    'Під вікном стояв чоловік. Під пахвою шибка, в руці смичок.',
+    '— А скрипка де? — спитав я.',
+    '— Нащо? — здивувався він.',
+    'Поклав шибку на лавку, на чотири волоські горіхи. Горіхи підсовував довго, то сюди, то туди, ніби щось вислуховував. Сипнув жменю піску, як посівають. Тоді провів смичком по краю скла й заспівав упівголоса:',
+    '~— Щедрик, щедрик…',
+    'Пісок підскочив. На першому складі ліг двома сонцями. На другому — чотирма струнами. На четвертому — вікном.',
+    '#bag',
+    '— На шибці вікно, — сказав я.',
+    '— А що ж на ній має бути? — сказав він.',
+    '— Соль. Чиста, — озвався з планшета на кермі Камертон, мій штучний асистент. — Похибка три з половиною сотих півтону. Перепрошую, а хто настроював?',
+    '— Різали на вікно, — сказав чоловік. — Вийшло на пісню.',
+    'І заспівав далі, швидко, як співають діти, коли мерзнуть ноги. Пісок закрутило, позмітало з ліній. Усе, подумав я, розлетілося. А він зібрався. Уже не лініями — цятками, і кожна горіла під ліхтариком окремо.',
+    '— Зорі, — сказав я.',
+    '— Місця, де мовчать усі ноти зразу, — уточнив Камертон. — Дванадцять.',
+    '#s',
+    '— Як місяців.',
+    '— Збіг, — сказав Камертон.',
+    '— Авжеж, — сказав чоловік.',
+    'Він здмухнув зорі, витяг подушку й вставив шибку. Вона сіла на місце, як влита. З хати визирнуло мале, подихало на скло й намалювало пальцем пташку.',
+    '— То на чому ж ви граєте? — гукнув я, коли він уже рушив до сусідів.',
+    '— На всьому, — відповів він. — Аби слухало.',
+    'Сніг під ним рипів, як у пісні: довго, коротко, коротко, довго.',
+    '— Горіхи, — сказав раптом Камертон.',
+    '— Що горіхи?',
+    '— Вони лежали точно під чотирма зорями. А клав він їх до пісні.'
+  ],
+  figAlt: { b: 'Фігура ноти сі-бемоль: два сонця', a: 'Фігура ноти ля: чотири струни', g: 'Фігура ноти соль: вікно', s: 'Дванадцять місць, де збирається пісок' },
+
+  trTitle: 'Що лишилося в лотку',
+  lot: [
+    ['Доведено', 'Пісок збирається там, де скло не рухається. Ці фігури описав 1787 року Ернст Хладні, і звуться вони його ім’ям.'],
+    ['Пораховано', 'Шибка завбільшки 37,2 × 57,5 см із двоміліметрового скла має власні ноти соль, ля і сі-бемоль. Похибка — до чотирьох сотих півтону, менша, ніж помічає вухо. У партитурі Леонтовича двадцять дві різні висоти, а шибка озивається на чотири: на ці три й на «ля» октавою нижче.'],
+    ['Ще не перевірено', 'Це розрахунок вільної шибки. На справжньому склі ми його ще не слухали, а в рамі вона зазвучить інакше.'],
+    ['Гіпотеза мандрівника', 'Якщо шибка трапилася настроєна, то, може, настроєне все.'],
+    ['Змито', '«Звук сам малює форму». Малюють двоє: звук і край. Інша шибка дала б інші зорі.']
+  ],
+  tryTitle: 'Спробуй сам', tryText: 'Натягни на миску харчову плівку, туго, як бубон. Посип дрібною сіллю. Нахились і протягни «у-у-у» зовсім близько, але не дмухай. Сіль заскаче й збіжиться в лінії. Зміниш висоту — зміниться малюнок.',
+  orTitle: 'Звідки «Щедрик»?', orToday: '29 грудня о 19:16 за київським часом Національна філармонія України кличе всіх заспівати «Щедрика» разом. Слова й музика — на цій сторінці, вгорі.',
+  orText: 'Микола Леонтович узяв народну щедрівку на чотири ноти й виростив із неї цілий хор. 29 грудня 1916 року її вперше почув Київ: співав університетський хор, диригував Олександр Кошиць. 5 жовтня 1922-го вона дійшла до Карнеґі-холу в Нью-Йорку, а 1936-го дістала англійські слова й назву «Carol of the Bells».',
+
+  rdTitle: 'Куди далі?',
+  roads: [
+    { k: 'fire', h: 'Чому в зимовій пісні прилітає ластівка?', p: 'Відповідь починається біля вогню, де Крішна і Сковорода з’ясовують, хто призначив нам Новий рік:', q: '— Стривайте, — сказав він тихо. — То виходить, що весь світ уже дві тисячі років святкує вночі з тридцять першого на перше…', s: '«Як жити своє найкраще життя і нічого не робити. Розмови Крішни і Сковороди», розмова п’ятдесят шоста', a: [['Сісти до вогню', 'https://damakren.github.io/rozmovy/', 'go-fire'], ['Книжка на Amazon', 'https://www.amazon.de/dp/B0HNRXS2T4', 'buy-rozmovy']] },
+    { k: 'stars', h: 'Яким буде твій 2027-й?', p: 'Щедрівкою бажали доброго року. А в «Гороскопі 2027» кожен із 365 днів має позначку для твого знака.', a: [['Знайти свій день', 'https://damakren.github.io/horoskop2027/#uk', 'go-stars'], ['Книжка на Amazon', 'https://www.amazon.de/dp/B0HQSKX9TC', 'buy-horo-uk']] },
+    { k: 'road', h: 'Де поклик твоєї душі?', p: '«Вітром навіяні мандри»: Україна з мотоцикла, від карпатських перевалів до моря. Ілюстрована аудіокнига, 25 хвилин. Якщо звучить англійською, вибери в налаштуваннях відео українську доріжку.', a: [['Слухати на YouTube', 'https://youtu.be/oEnJCoaiLFo', 'go-road'], ['Книжка англійською', 'https://www.amazon.com/dp/B0H2L98B6S', 'buy-wsj']] }
+  ],
+  ftBook: 'Оповідання «Смичок без скрипки» — з книжки Данила Макаренка, яка ще пишеться. Щоб не проґавити її, натисни Follow на <a href="https://www.amazon.com/author/damak" data-ev="go-author">сторінці автора</a>: Amazon сам напише, коли вона вийде.',
+  ftCred: 'Музика: Микола Леонтович (1877–1921), суспільне надбання; ноти з <a href="https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf">Вікісховища</a>. Задум людський; розрахунок, звук і код — ШІ. Пісок рухається за рівняннями пластини, фігур ніхто не малював. © 2026 Данило Макаренко'
+},
+en: {
+  doc: 'The carol you can see', brand: 'The carol you can see', h1: 'You’ve heard this carol a hundred times. Have you ever seen it?',
+  sand: ['You’ve heard', 'this carol', 'a hundred times.', 'Ever SEEN it?'],
+  pane: 'A windowpane with sand on it. The sand forms figures to the notes of Shchedryk.',
+  see: 'See it', seeNote: '31 seconds, with sound', stop: 'Stop',
+  syl: ['Shched-', 'ryk, ', 'shched-', 'ryk…'], notes: { b: 'B♭', a: 'A', g: 'G' },
+  c1: 'Every note draws lines.', c2: 'And the whole song?', c3: 'Twelve stars.', c4: 'Where every note is silent at once.',
+  yours: 'What’s your note?',
+  tVoice: 'By voice', tSyl: 'By syllable', tFin: 'By finger',
+  mic: 'Sing', micNote: 'Hold one note: “aaah.” The sound stays here.',
+  micStop: 'Enough', listen: 'Listening. Hold one note.', quiet: 'Can’t hear you. Closer and louder.', up: 'A little higher…', down2: 'A little lower…', hold: 'That’s it! Hold it…',
+  nomic: 'The microphone isn’t available here. Open this page in Chrome or Safari: menu ⋯, “Open in browser.”', denied: 'Without the microphone the pane can’t hear you. Allow access and try again.',
+  res: 'Your note: ', card: 'My card', retry: 'Again',
+  sylHint: 'Slow makes lines. Fast makes stars.',
+  finHint: 'Slide slowly and look for its notes.', found: (a, b) => a ? `${a} of ${b} found` : 'Where the pane answers, that note is its own.', finLabel: 'Pitch',
+  full: 'The whole song, with words', again: 'From the start', fullNote: '77 seconds. Sing along',
+  song: ['Shched|ryk, |shched|ryk, |shched|ri|voch|ka,', 'pry|le|ti|la |las|ti|voch|ka,', 'sta|la |so|bi |shche|be|ta|ty,', 'hos|po|da|ria |vy|kly|ka|ty:', '“Vyi|dy, |vyi|dy, |hos|po|da|riu,', 'po|dy|vy|sia |na |ko|sha|ru:', 'tam |o|vech|ky |po|ko|ty|lys,', 'a |yah|nych|ky |na|ro|dy|lys.', 'V te|be |to|var |ves |kho|ro|shyi,', 'bu|desh |ma|ty |mir|ku |hro|shei.', 8, 9, 'Khoch |ne |hro|shi, |to |po|lo|va,', 'v te|be |zhin|ka |chor|no|bro|va.', 12, 'v te|be |zhin|ka |chor|no|bro|va.”'],
+  mean: ['Shchedryk, a little New Year song,', 'a small swallow came flying in', 'and began to twitter,', 'calling the master of the house:', '“Come out, come out, good master,', 'take a look at the sheepfold:', 'the ewes have lambed there,', 'little lambs have been born.', 'Your livestock is all so fine,', 'you will have a measure of money.', 8, 9, 'And if not money, then chaff:', 'you have a dark-browed wife.', 12, 'you have a dark-browed wife.”'],
+  names: ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'],
+  cardMy: 'My note is ', cardYour: 'What’s yours?', cardIn: 'As drawn by a windowpane',
+  share: 'Share', down: 'Save', shut: 'Close', picNote: 'Or press and hold the card to save it.', file: 'My_note.png',
+
+  stTitle: 'A bow without a fiddle', stFrom: 'A night from a book still being written',
+  story: [
+    'On the last evening of the year, snow caught me at the edge of a village. One window was lit in the last house, and that one had no glass: somebody had stuffed it with a pillow.',
+    'Under the window stood a man. A windowpane under his arm, a fiddle bow in his hand.',
+    '“Where’s the fiddle?” I asked.',
+    '“What for?” he said.',
+    'He laid the pane on a bench, on four walnuts. He took his time with the walnuts, nudging them this way and that, as if he were listening for something. He tossed on a handful of sand, the way people here sow grain at New Year. Then he drew the bow along the edge of the glass and sang under his breath:',
+    '~“Shchedryk, shchedryk…”',
+    'The sand jumped. On the first syllable it settled into two suns. On the second, into four strings. On the fourth, into a window.',
+    '#bag',
+    '“There’s a window on the windowpane,” I said.',
+    '“What else would you put on it?” he said.',
+    '“G. Clean,” said Tuning Fork, my AI assistant, from the tablet on the handlebars. “Off by three and a half hundredths of a semitone. Excuse me, but who tuned this?”',
+    '“It was cut for a window,” said the man. “It came out for a song.”',
+    'And he sang on, fast, the way children sing when their feet are freezing. The sand whirled up and left its lines. Well, that’s that, I thought, it’s scattered. But it gathered. Not into lines this time, into points, and each one burned by itself in the beam of my flashlight.',
+    '“Stars,” I said.',
+    '“Places where every note is silent at once,” said Tuning Fork. “Twelve of them.”',
+    '#s',
+    '“Like months.”',
+    '“Coincidence,” said Tuning Fork.',
+    '“Of course,” said the man.',
+    'He blew the stars off the glass, pulled out the pillow and set the pane. It sat down as if it had grown there. Inside, somebody small came up, breathed on the glass and drew a bird with one finger.',
+    '“So what do you play?” I called, when he was already on his way to the neighbors.',
+    '“Everything,” he said. “As long as it listens.”',
+    'The snow creaked under him the way the song goes: long, short, short, long.',
+    '“The walnuts,” Tuning Fork said suddenly.',
+    '“What about them?”',
+    '“They were lying exactly under four of the stars. And he put them there before he sang.”'
+  ],
+  figAlt: { b: 'The figure of B-flat: two suns', a: 'The figure of A: four strings', g: 'The figure of G: a window', s: 'Twelve places where the sand gathers' },
+
+  trTitle: 'What stayed in the pan',
+  lot: [
+    ['Proven', 'Sand gathers where the glass does not move. Ernst Chladni described these figures in 1787, and they carry his name.'],
+    ['Calculated', 'A pane 37.2 × 57.5 cm (about 14⅝ × 22⅝ in) of glass 2 mm thick has G, A and B-flat among its own notes. The error is under four hundredths of a semitone, less than an ear can catch. Leontovych’s score uses twenty-two different pitches, and the pane answers to four: these three and the A an octave below.'],
+    ['Not tested yet', 'This is the math of a free pane. We haven’t listened to a real one yet, and in a frame it would sound different.'],
+    ['The traveler’s guess', 'If a windowpane turned out to be tuned, maybe everything is.'],
+    ['Washed away', '“Sound draws the shape by itself.” It takes two: the sound and the edge. Another pane would give other stars.']
+  ],
+  tryTitle: 'Try it yourself', tryText: 'Stretch plastic wrap over a bowl, tight as a drum. Sprinkle fine salt on it. Lean in and hum “oooo” right up close, without blowing. The salt will hop and run together into lines. Change the pitch and the drawing changes.',
+  orTitle: 'Where Shchedryk comes from', orToday: 'On December 29 at 19:16 Kyiv time, the National Philharmonic of Ukraine invites everyone to sing Shchedryk together. The words and the music are at the top of this page.',
+  orText: 'You may know it as “Carol of the Bells.” Ukrainian composer Mykola Leontovych took a four-note folk song for New Year and grew a whole choir out of it. Kyiv first heard it on December 29, 1916, sung by the university choir under Oleksandr Koshyts. On October 5, 1922, it reached Carnegie Hall, and in 1936 it got its English words and its English name.',
+
+  rdTitle: 'Where to next?',
+  roads: [
+    { k: 'fire', h: 'Why does a swallow arrive in a winter song?', p: 'The answer starts by a fire, where Krishna and the Ukrainian philosopher Skovoroda work out who gave us our New Year. “Nothing to Do but Live: Conversations with a Traveler, a Philosopher and a God.”', a: [['Sit by the fire', 'https://damakren.github.io/fireside/', 'go-fire'], ['The book on Amazon', 'https://www.amazon.com/dp/B0HP3Z3MC9', 'buy-ntdbl']] },
+    { k: 'stars', h: 'What will your 2027 be?', p: 'Songs like this one wished a house a good year. “Daily Horoscope 2027” marks each of its 365 days for your sign.', a: [['Find your day', 'https://damakren.github.io/horoskop2027/#en', 'go-stars'], ['The book on Amazon', 'https://www.amazon.com/dp/B0HQNYLRNN', 'buy-horo-en']] },
+    { k: 'road', h: 'Where is the calling of your soul?', p: '“WindSwept Journeys”: Ukraine from a motorcycle, from the Carpathian passes to the sea. The full illustrated audiobook, free, 25 minutes.', a: [['Listen on YouTube', 'https://youtu.be/oEnJCoaiLFo', 'go-road'], ['The book on Amazon', 'https://www.amazon.com/dp/B0H2L98B6S', 'buy-wsj']] }
+  ],
+  ftBook: '“A bow without a fiddle” comes from a book Danylo Makarenko is still writing. To catch it when it’s out, tap Follow on his <a href="https://www.amazon.com/author/damak" data-ev="go-author">author page</a>, and Amazon will let you know.',
+  ftCred: 'Music: Mykola Leontovych (1877–1921), public domain; score from <a href="https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf">Wikimedia Commons</a>. Human-imagined; math, sound and code by AI. The sand moves by the equations of a vibrating plate, nobody drew the figures. © 2026 Danylo Makarenko'
+}
+};
+</script>
+<script>/* Шибка: справжні моди вільної скляної пластини, пісок, звук, голос. */
+(function () {
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, AL = D.AL;
+let lang = 'uk', T = null;
+const store = { get(k) { try { return localStorage.getItem('shch-' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('shch-' + k, v); } catch (e) {} } };
+const h = location.hash.slice(1), want = /^en/.test(h) ? 'en' : /^uk/.test(h) ? 'uk' : store.get('lang') || document.documentElement.lang || 'uk', wantSong = /song|spiv/.test(h);
+function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/shch-' + name, title: name, event: true }); } catch (e) {} }
+
+/* ---------- фізика: форми коливань ---------- */
+const GW = 112, GH = Math.round(GW * AL), GN = GW * GH, NL = D.N;
+function legendre(n) {                       // P_i(x), нормовані, у вузлах сітки
+  const t = [];
+  for (let i = 0; i <= NL; i++) t.push(new Float32Array(n));
+  for (let k = 0; k < n; k++) {
+    const x = 2 * k / (n - 1) - 1; let a = 1, b = x;
+    for (let i = 0; i <= NL; i++) { t[i][k] = a * Math.sqrt((2 * i + 1) / 2); const c = ((2 * i + 3) * x * b - (i + 1) * a) / (i + 2); a = b; b = c; }
+  }
+  return t;
+}
+const LX = legendre(GW), LY = legendre(GH);
+const V = (function () { const s = atob(D.V), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Int16Array(u.buffer); })();
+const OFF = []; let o0 = 0;
+const half = p => Math.floor((NL - p) / 2) + 1;
+D.C.forEach(c => { OFF.push(o0); o0 += half(c >> 1) * half(c & 1); });
+const PHI = [];
+function phi(k) {                            // форма k-го власного тону, середній квадрат = 1
+  if (PHI[k]) return PHI[k];
+  const px = D.C[k] >> 1, py = D.C[k] & 1, ni = half(px), nj = half(py), s = D.S[k] / 32767, w = new Float32Array(GN), row = new Float32Array(nj);
+  for (let y = 0; y < GH; y++) {
+    for (let j = 0; j < nj; j++) { let v = 0; for (let i = 0; i < ni; i++) v += LY[px + 2 * i][y] * V[OFF[k] + i * nj + j]; row[j] = v * s; }
+    for (let x = 0; x < GW; x++) { let v = 0; for (let j = 0; j < nj; j++) v += row[j] * LX[py + 2 * j][x]; w[y * GW + x] = v; }
+  }
+  return PHI[k] = w;
+}
+const KEY = { g: 17, a: 18, b: 21 };
+const F = { I: new Float32Array(GN), X: new Float32Array(GN), Y: new Float32Array(GN) };
+function grad() {
+  const I = F.I, X = F.X, Y = F.Y, cx = (GW - 1) / 2, cy = (GH - 1) / 2 / AL;
+  for (let y = 0; y < GH; y++) for (let x = 0, p = y * GW; x < GW; x++, p++) {
+    X[p] = (I[x < GW - 1 ? p + 1 : p] - I[x ? p - 1 : p]) * cx; Y[p] = (I[y < GH - 1 ? p + GW : p] - I[y ? p - GW : p]) * cy;
+  }
+}
+function fieldKeys(A) {                      // кілька нот мотиву водночас
+  const I = F.I; I.fill(0);
+  for (const n in A) { const a = A[n] * A[n]; if (a < 1e-4) continue; const w = phi(KEY[n]); for (let p = 0; p < GN; p++) I[p] += a * w[p] * w[p]; }
+  grad();
+}
+const RE = new Float32Array(GN), IM = new Float32Array(GN);
+function fieldFreq(f, eta, amp) {            // вимушені коливання на довільній частоті
+  RE.fill(0); IM.fill(0);
+  for (let k = 0; k < D.F.length; k++) {
+    const r = D.F[k] * D.F[k], u = r - f * f, v = eta * r, q = u * u + v * v, a = v * u / q, b = -v * v / q;
+    if (a * a + b * b < 4e-4) continue;
+    const w = phi(k); for (let p = 0; p < GN; p++) { RE[p] += a * w[p]; IM[p] += b * w[p]; }
+  }
+  const I = F.I, m = amp * amp; for (let p = 0; p < GN; p++) I[p] = m * (RE[p] * RE[p] + IM[p] * IM[p]);
+  grad();
+}
+/* власні ноти шибки, які можна знайти; близнят рахуємо одною */
+const OWN = []; D.F.forEach((f, k) => { const l = OWN[OWN.length - 1]; if (l && 1200 * Math.log2(f / l.hi) < 12) { l.hi = f; l.k.push(k); l.f = (l.lo + f) / 2; } else OWN.push({ lo: f, hi: f, f: f, k: [k] }); });
+const LO = 128, HI = 900, RANGE = OWN.filter(o => o.f > LO && o.f < HI);
+function nearest(f, set) { let b = null, d = 1e9; (set || OWN).forEach(o => { const c = Math.abs(1200 * Math.log2(f / o.f)); if (c < d) { d = c; b = o; } }); return { o: b, c: 1200 * Math.log2(f / b.f) }; }
+const answer = (f, o, eta) => { const x = (f / o.f - 1) * 2 / eta; return 1 / Math.sqrt(1 + x * x); };
+function noteName(f) { const m = Math.round(69 + 12 * Math.log2(f / 440)); return T.names[((m % 12) + 12) % 12]; }
+
+/* ---------- пісок ---------- */
+const GAUSS = new Float32Array(65536); for (let i = 0; i < 65536; i++) GAUSS[i] = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2831853 * Math.random());
+let N = 0, px, py, th, br, gi = 0, cap0 = (navigator.hardwareConcurrency || 8) < 4 ? 24000 : 38000;
+function grains(n) { const ox = px, oy = py, m = N; px = new Float32Array(n); py = new Float32Array(n); th = new Float32Array(n); br = new Uint8Array(n); for (let i = 0; i < n; i++) { px[i] = i < m ? ox[i] : Math.random(); py[i] = i < m ? oy[i] : Math.random(); th[i] = Math.pow(Math.random(), .6); br[i] = 60 + Math.random() * 130; } N = n; }
+function step(K, G, tau, sub) {
+  const I = F.I, X = F.X, Y = F.Y, W1 = GW - 1, H1 = GH - 1; let moved = 0; gi = (gi + ((Math.random() * 65536) | 0)) & 65535;
+  for (let i = 0; i < N; i++) {
+    let x = px[i], y = py[i]; const t = tau * th[i];
+    for (let s = 0; s < sub; s++) {
+      const fx = x * W1, fy = y * H1; let a = fx | 0, b = fy | 0; if (a > GW - 2) a = GW - 2; if (b > GH - 2) b = GH - 2;
+      const u = fx - a, v = fy - b, p = b * GW + a, w0 = (1 - u) * (1 - v), w1 = u * (1 - v), w2 = (1 - u) * v, w3 = u * v;
+      const q = Math.sqrt(I[p] * w0 + I[p + 1] * w1 + I[p + GW] * w2 + I[p + GW + 1] * w3); if (q <= t) break;
+      const h = K * (q - t); let dx = -G * (X[p] * w0 + X[p + 1] * w1 + X[p + GW] * w2 + X[p + GW + 1] * w3), dy = -G * (Y[p] * w0 + Y[p + 1] * w1 + Y[p + GW] * w2 + Y[p + GW + 1] * w3);
+      const m = Math.sqrt(dx * dx + dy * dy), lim = 1.6 * h; if (m > lim) { dx *= lim / m; dy *= lim / m; }
+      x += dx + h * GAUSS[gi = (gi + 1) & 65535]; y += (dy + h * GAUSS[gi = (gi + 1) & 65535]) / AL; moved++;
+      if (x < 0) x = -x; else if (x > 1) x = 2 - x; if (y < 0) y = -y; else if (y > 1) y = 2 - y; if (x < 0 || x > 1) x = .5; if (y < 0 || y > 1) y = .5;
+    }
+    px[i] = x; py[i] = y;
+  }
+  return moved;
+}
+const RAMP = new Uint32Array(256), RGB = [];
+(function () {
+  const s = [[0, 90, 52, 20, 0], [40, 150, 92, 36, 120], [110, 226, 164, 78, 225], [180, 250, 210, 130, 255], [255, 255, 247, 222, 255]];
+  for (let i = 0; i < 256; i++) { let k = 0; while (k < 3 && i > s[k + 1][0]) k++; const a = s[k], b = s[k + 1], t = (i - a[0]) / (b[0] - a[0]), c = [1, 2, 3, 4].map(j => Math.round(a[j] + (b[j] - a[j]) * t)); RGB.push(c); RAMP[i] = (c[3] << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0; }
+})();
+/* малювання зерен у картинку w×h: зерно — хрестик із п’яти точок, щільне місце біліє */
+function painter(cv, w, h) {
+  cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h), buf = new Uint32Array(im.data.buffer), acc = new Uint32Array(w * h);
+  return function (big) {
+    acc.fill(0); const W = w - 2.01, H = h - 2.01, z = Math.min(2.4, Math.max(1, 30000 / N));
+    if (big) for (let i = 0; i < N; i++) { const p = (py[i] * H + 1 | 0) * w + (px[i] * W + 1 | 0), q = br[i] * z | 0, r = q * .56 | 0; acc[p] += q; acc[p - 1] += r; acc[p + 1] += r; acc[p - w] += r; acc[p + w] += r; }
+    else for (let i = 0; i < N; i++) { const X = px[i] * W, Y = py[i] * H, a = X | 0, b = Y | 0, u = X - a, v = Y - b, q = br[i] * 1.6 * z, p = b * w + a; acc[p] += q * (1 - u) * (1 - v); acc[p + 1] += q * u * (1 - v); acc[p + w] += q * (1 - u) * v; acc[p + w + 1] += q * u * v; }
+    for (let p = 0; p < buf.length; p++) { const v = acc[p]; buf[p] = v === 0 ? 0 : RAMP[v > 255 ? 255 : v]; }
+    g.putImageData(im, 0, 0);
+  };
+}
+const paneEl = $('pane'), glowC = $('glow').getContext('2d'); let paint = null, gw = 0, gh = 0, den, den2, gim, dense = false;
+function blur(a, b) {
+  for (let y = 0; y < gh; y++) for (let x = 0, p = y * gw; x < gw; x++, p++) b[p] = (a[x > 1 ? p - 2 : p] + a[x ? p - 1 : p] + 2 * a[p] + a[x < gw - 1 ? p + 1 : p] + a[x < gw - 2 ? p + 2 : p]) / 6;
+  for (let y = 0; y < gh; y++) for (let x = 0, p = y * gw; x < gw; x++, p++) a[p] = (b[y > 1 ? p - 2 * gw : p] + b[y ? p - gw : p] + 2 * b[p] + b[y < gh - 1 ? p + gw : p] + b[y < gh - 2 ? p + 2 * gw : p]) / 6;
+}
+function glow() {
+  den.fill(0); for (let i = 0; i < N; i++) den[(py[i] * (gh - .01) | 0) * gw + (px[i] * (gw - .01) | 0)]++;
+  blur(den, den2); blur(den, den2); blur(den, den2);
+  const d = gim.data, base = N / (gw * gh), L = 1 / Math.log(1 + 60);
+  for (let p = 0, q = 0; p < den.length; p++, q += 4) { let v = Math.log(1 + Math.max(0, den[p] / base - 1.1)) * L; if (v > 1) v = 1; d[q] = 255; d[q + 1] = 128 + 82 * v; d[q + 2] = 44 + 100 * v; d[q + 3] = 205 * v * v; }
+  glowC.putImageData(gim, 0, 0);
+}
+function draw() { paint(dense); glow(); }
+function resize() {
+  const r = paneEl.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(120, Math.round(r.width * dpr)), h = Math.round(w * AL);
+  if (paint && $('sand').width === w) return;
+  paint = painter($('sand'), w, h); dense = dpr > 1.4 || w > 420; gw = Math.ceil(w / dpr / 5); gh = Math.round(gw * AL); $('glow').width = gw; $('glow').height = gh; den = new Float32Array(gw * gh); den2 = new Float32Array(gw * gh); gim = glowC.createImageData(gw, gh);
+  const n = Math.min(cap0, Math.round(r.width * r.width * AL * .24)); if (n > N) grains(n); if (mode === 'intro') write(); draw(); ticks();
+}
+
+/* питання, написане піском */
+function write() {
+  const w = 300, h = Math.round(w * AL), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }), L = T.sand;
+  g.fillStyle = '#fff'; g.textAlign = 'center';
+  const size = L.map((t, i) => { let z = i < 3 ? 66 : 74; do g.font = '700 ' + z + 'px Lora, Georgia, serif'; while (g.measureText(t).width > w * .9 && --z); return z; });
+  let y = (h - size.reduce((a, b) => a + b, 0) * 1.16 - 20) / 2; L.forEach((t, i) => { if (i === 3) y += 20; y += size[i]; g.font = '700 ' + size[i] + 'px Lora, Georgia, serif'; g.fillText(t, w / 2, y); y += size[i] * .16; });
+  const a = g.getImageData(0, 0, w, h).data;
+  for (let i = 0; i < N; i++) { let x, z, k = 0; do { x = Math.random(); z = Math.random(); } while (i % 11 && ++k < 3000 && a[((z * h | 0) * w + (x * w | 0)) * 4 + 3] < 128); px[i] = x; py[i] = z; }
+}
+
+/* ---------- стан і час ---------- */
+let work = 6, slowAt = 0, mode = 'intro', show = null, A = { b: 0, a: 0, g: 0 }, until = { b: 0, a: 0, g: 0 }, tone = null, last = 0, busy = false, starOn = false, gather = 0;
+const cap = $('cap'); cap.dataset.k = '';
+function say(t, small) { cap.classList.toggle('small', !!small); if (cap.dataset.k !== t) { cap.dataset.k = t; cap.textContent = t; } }
+function syl(k) { const key = 'syl' + k; if (cap.dataset.k === key) return; cap.dataset.k = key; cap.classList.remove('small'); cap.replaceChildren(document.createElement('b')); const b = cap.firstChild; b.style.fontWeight = 'inherit'; T.syl.forEach((s, i) => { const e = document.createElement('span'); e.textContent = s; e.className = i === k ? 'on' : i < k ? 'was' : ''; b.append(e); }); }
+const lineOf = (L, i) => typeof L[i] === 'number' ? L[L[i]] : L[i];
+function sing(t) {                            // слова всієї пісні: 34 рядки по два такти, склади — чверть, вісімка, вісімка, чверть
+  const B = D.full.bars; let k = B.length - 1; while (k > 0 && B[k] > t) k--;
+  const r = (t - B[k]) / ((B[k + 1] || D.full.end) - B[k]), i = t < B[0] - .04 ? -1 : (k & 1) * 4 + (r < 1 / 3 ? 0 : r < 1 / 2 ? 1 : r < 2 / 3 ? 2 : 3), n = k >> 1, key = 'sing' + n; if (cap.dataset.k === key + ':' + i) return;
+  if (!cap.dataset.k.startsWith(key + ':')) { cap.classList.remove('small'); const a = document.createElement('b'), b = document.createElement('i'); a.append(...lineOf(T.song, n % 16).split('|').map(x => { const e = document.createElement('span'); e.textContent = x; return e; })); b.textContent = T.mean ? lineOf(T.mean, n % 16) : n < 33 ? lineOf(T.song, (n + 1) % 16).replace(/\|/g, '') : ''; const w = document.createElement('span'); w.className = 'song'; w.append(a, b); cap.replaceChildren(w); }
+  cap.dataset.k = key + ':' + i; cap.querySelectorAll('b span').forEach((e, j) => { e.className = j === i ? 'on' : j < i ? 'was' : ''; });
+}
+function stars(on) { starOn = on; $('stars').classList.toggle('on', on); }
+$('stars').innerHTML = D.stars.map((s, i) => `<i style="left:${(s[0] + 1) * 50}%;top:${(s[1] + 1) * 50}%;--d:${-(i * .83 % 3.4).toFixed(2)}s"></i>`).join('');
+function wake() { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) {
+  if (now - last < 11) { requestAnimationFrame(tick); return; }
+  const dt = Math.min(60, now - last) / 1000, w0 = performance.now(); last = now; let need = false;
+  if (show) { timeline(); need = true; }
+  if (tone) { need = true; if (tone.amp > .03) { fieldFreq(tone.f, tone.eta, tone.amp); step(.018, .00016, .17, Math.max(1, Math.round(dt * 75))); } }
+  else {
+    let max = 0; const t = now / 1000; for (const n in A) { if (t > until[n]) A[n] *= Math.exp(-dt / (show ? .36 : .42)); if (A[n] < .015) A[n] = 0; if (A[n] > max) max = A[n]; }
+    if (gather > 0) { const p = .82 + .18 * Math.cos(t * 9); fieldKeys({ b: .7071 * p, a: .4082 * p, g: .5774 * p }); step(.044, .00086, .22, Math.min(9, Math.max(2, Math.round(dt * 380)))); gather -= dt; need = true; }
+    else if (max > 0) { fieldKeys(A); step(show && show.fast ? .0185 : .016, show && show.fast ? .00014 : .00012, .17, Math.max(1, Math.round(dt * (show && show.fast ? 75 : 62)))); need = true; }
+  }
+  draw(); if (osc) seek(now); if (mic.on) hear(now);
+  work += (performance.now() - w0 - work) * .06; if (work > 15 && N > 10000 && now - slowAt > 900) { slowAt = now; N = Math.max(10000, N * .8 | 0); cap0 = N; }
+  if (need || mic.on) requestAnimationFrame(tick); else busy = false;
+}
+/* показ: музика веде, пісок слухає */
+const FULL = D.full.ev.split(',').map(s => [parseInt(s.slice(1), 16) / 100, s[0], 1, .2]);
+function player(src) { const a = new Audio(src); a.preload = 'auto'; return a; }
+let intro = player('intro.mp3'), whole = null;
+function begin(kind) {
+  halt(true); const full = kind === 'full'; if (full && !whole) whole = player('full.mp3');
+  const au = full ? whole : intro; show = { full: full, au: au, ev: full ? FULL : D.intro.ev, i: 0, t0: performance.now(), base: 0, live: false, fast: full, len: full ? D.full.len : D.intro.len, star: full ? D.full.star : D.intro.star, end: full ? D.full.end : D.intro.end };
+  try { au.currentTime = 0; } catch (e) {} const pr = au.play(); if (pr) pr.then(() => { if (show && show.au === au) show.live = true; }).catch(() => {});
+  if (full) { stars(false); sing(0); } else { mode = 'intro'; stars(false); write(); say(''); }
+  if (paneEl.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  $('start').hidden = true; $('play').hidden = true; $('stopbox').hidden = false; $('p-res').hidden = true; track(full ? 'full' : 'see'); wake();
+}
+function halt(quiet) { if (show) { try { show.au.pause(); } catch (e) {} } show = null; gather = 0; micOff(); toneOff(); if (!quiet) choose(); }
+function timeline() {
+  const s = show, now = performance.now(); let t = s.base + (now - s.t0) / 1000;
+  if (s.live) { const c = s.au.currentTime; if (Math.abs(c - t) > .09) { s.base = c; s.t0 = now; t = c; } }
+  while (s.i < s.ev.length && s.ev[s.i][0] <= t) {
+    const e = s.ev[s.i++], slow = !s.full && e[0] < D.intro.fast - .05; if (slow) A = { b: 0, a: 0, g: 0 };
+    A[e[1]] = Math.max(A[e[1]], e[2]); until[e[1]] = slow ? now / 1000 + e[3] : 0;
+  }
+  if (!s.full) {
+    const S = D.intro; s.fast = t >= S.fast;
+    if (t < S.slow[0] - .05) say(''); else if (t < S.fast - .02) syl(Math.min(3, Math.floor((t - S.slow[0] + .05) / S.slow[1])));
+    else if (t < S.fast + 4.8) say(T.c1); else if (t < s.star + 1.2) say(T.c2); else if (t < s.star + 4.2) say(T.c3); else if (t < s.end + 2.4) say(T.c4, true);
+    if (t > s.end + 2.4) { store.set('seen', 1); return halt(); }
+  } else { if (t < s.end + .9) sing(t); else say(T.c3); if (t > s.end + 3) return halt(); }
+  if (t >= s.star && t < s.end + .8) gather = .3; if (t > s.star + 2.6 && !starOn) stars(true);
+}
+function choose() {
+  mode = 'free'; $('start').hidden = true; $('stopbox').hidden = true; $('play').hidden = false; $('p-res').hidden = true; tab(cur, true); say(cur === 'voice' ? T.yours : cur === 'syl' ? T.sylHint : T.finHint, cur !== 'voice'); wake();
+  requestAnimationFrame(() => { const o = $('p-' + cur).getBoundingClientRect().bottom + 6 - innerHeight, t = paneEl.getBoundingClientRect().top - 4; if (o > 0 && scrollY < 80) scrollBy({ top: Math.min(o, Math.max(0, t)), behavior: calm ? 'auto' : 'smooth' }); });
+}
+
+/* ---------- три способи ---------- */
+let cur = 'voice';
+function tab(k, keep) {
+  if (!keep) { micOff(); toneOff(); } cur = k; ['voice', 'syl', 'fin'].forEach(x => { $('t-' + x).setAttribute('aria-selected', x === k); $('t-' + x).tabIndex = x === k ? 0 : -1; $('p-' + x).hidden = x !== k; });
+  $('p-res').hidden = true; if (!keep) { say(k === 'voice' ? T.yours : k === 'syl' ? T.sylHint : T.finHint, k !== 'voice'); track('tab-' + k); } if (k === 'fin') ticks();
+}
+['voice', 'syl', 'fin'].forEach((k, i, all) => { $('t-' + k).onclick = () => tab(k); $('t-' + k).onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0; if (d) { const n = all[(i + d) % 3]; tab(n); $('t-' + n).focus(); } }; });
+
+let ctx = null, out = null; const bank = {};
+function audio() {
+  if (!ctx) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); out = ctx.createGain(); out.gain.value = .9;
+    const cp = ctx.createDynamicsCompressor(), cv = ctx.createConvolver(), wet = ctx.createGain(), n = Math.round(ctx.sampleRate * 2.6), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; l += (.7 - .5 * Math.min(1, t)) * ((Math.random() * 2 - 1) - l); d[i] = l * Math.exp(-t * 2.5) * Math.min(1, t * 80); } }
+    cv.buffer = ir; wet.gain.value = .28; out.connect(cp); out.connect(cv); cv.connect(wet); wet.connect(cp); cp.connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') ctx.resume(); return ctx;
+}
+function load() { ['b', 'a', 'g'].forEach(n => { if (bank[n]) return; bank[n] = 1; fetch('n-' + n + '.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).then(b => { bank[n] = b; }).catch(() => { bank[n] = 0; }); }); }
+function ring(n) {                            // торкнулися складу
+  if (!audio()) return; load(); const f = D.F[KEY[n]], t = ctx.currentTime;
+  if (bank[n] && bank[n].duration) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = bank[n]; g.gain.value = .85; s.connect(g); g.connect(ctx.destination); s.start(); return; }
+  [[1, .34, 1.7], [2, .07, .9], [2.756, .05, .5]].forEach(p => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + .008); g.gain.exponentialRampToValueAtTime(.0005, t + p[2] * 2.4); o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] * 2.5); });
+}
+const SEQ = ['b', 'a', 'b', 'g']; let taps = [];
+function hit(i, el) {
+  const n = SEQ[i], t = performance.now(); if (starOn && gather <= 0) stars(false); ring(n); if (taps.length && t - taps[taps.length - 1] > 700) { taps = []; A = { b: 0, a: 0, g: 0 }; } taps = taps.filter(x => t - x < 3200); taps.push(t);
+  A[n] = 1; until[n] = t / 1000 + (taps.length > 3 ? .05 : .75); if (taps.length <= 7) syl(i); if (taps.length > 7) { gather = Math.max(gather, 1.1); if (taps.length > 11 || gather > 3) stars(true); say(T.c3); }
+  el.classList.add('down'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('down'), 260); if (taps.length === 1) track('syl'); wake();
+}
+function keys() { const k = $('keys'); k.innerHTML = ''; SEQ.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.append(T.syl[i].trim()); const s = document.createElement('small'); s.textContent = T.notes[n]; b.append(s); b.onpointerdown = e => { e.preventDefault(); hit(i, b); }; b.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); hit(i, b); } }; k.append(b); }); }
+
+/* пальцем: шукаємо власні ноти */
+const found = new Set((store.get('found') || '').split(',').filter(Boolean).map(Number)); const strip = $('strip'); let osc = null, dwell = 0, lastF = 0;
+const x2f = x => LO * Math.pow(HI / LO, x), f2x = f => Math.log(f / LO) / Math.log(HI / LO);
+function ticks() {
+  const c = $('ticks'), r = strip.getBoundingClientRect(); if (!r.width) return; const d = Math.min(window.devicePixelRatio || 1, 2), w = c.width = Math.round(r.width * d), h = c.height = Math.round(r.height * d), g = c.getContext('2d');
+  g.strokeStyle = '#6d74ab'; g.lineWidth = d; g.beginPath(); g.moveTo(0, h * .62); g.lineTo(w, h * .62); g.stroke(); g.textAlign = 'center'; g.font = '600 ' + 12.5 * d + 'px Manrope, sans-serif'; let edge = -99;
+  RANGE.forEach((o, i) => { const x = f2x(o.f) * w, on = found.has(i); g.strokeStyle = on ? '#f6c86e' : '#6d74ab'; g.lineWidth = (on ? 2.4 : 1.2) * d; g.beginPath(); g.moveTo(x, h * (on ? .42 : .52)); g.lineTo(x, h * .72); g.stroke(); if (on) { const t = noteName(o.f), m = g.measureText(t).width; if (x - m / 2 > edge) { g.fillStyle = '#ffefcd'; g.fillText(t, Math.min(w - m / 2, Math.max(m / 2, x)), h * .26); edge = x + m / 2 + 3 * d; } } });
+  if (tone && osc) { const x = f2x(tone.f) * w; g.fillStyle = '#ffefcd'; g.beginPath(); g.arc(x, h * .62, (6 + 9 * tone.amp) * d, 0, 7); g.globalAlpha = .35; g.fill(); g.globalAlpha = 1; g.beginPath(); g.arc(x, h * .62, 5 * d, 0, 7); g.fill(); }
+  $('found').textContent = T.found(found.size, RANGE.length);
+}
+function toneOff() { if (osc) { const t = ctx.currentTime; osc.g.gain.cancelScheduledValues(t); osc.g.gain.setTargetAtTime(0, t, .12); osc.o.forEach(o => o.stop(t + .9)); osc = null; } if (tone) { tone = null; ticks(); } }
+function seek(now) {
+  if (lastF < 0 || found.has(lastF) || now - dwell < 230) return; found.add(lastF); store.set('found', [...found].join(',')); say(noteName(RANGE[lastF].f)); if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+  ticks(); if (found.size === 1 || found.size === RANGE.length) track('found-' + found.size);
+}
+function slide(x) {
+  let f = x2f(Math.max(0, Math.min(1, x))); const n = nearest(f, RANGE), c = Math.abs(n.c); if (c < 45) f *= Math.pow(2, -n.c / 1200 * (c < 16 ? 1 : 1 - (c - 16) / 58)); const m = nearest(f, RANGE), a = answer(f, m.o, .02);
+  if (starOn) stars(false);
+  if (!osc && audio()) { const g = ctx.createGain(); g.gain.value = 0; g.connect(out); osc = { g: g, o: [1, 2, 3].map((h, i) => { const o = ctx.createOscillator(), v = ctx.createGain(); o.frequency.value = f * h; v.gain.value = [.8, .16, .05][i]; o.connect(v); v.connect(g); o.start(); return o; }) }; }
+  if (osc) { const t = ctx.currentTime; osc.o.forEach((o, i) => o.frequency.setTargetAtTime(f * (i + 1), t, .018)); osc.g.gain.setTargetAtTime(.05 + .34 * a * a, t, .05); }
+  tone = { f: f, eta: .02, amp: a > .25 ? a : 0 }; strip.setAttribute('aria-valuenow', Math.round(f)); strip.setAttribute('aria-valuetext', noteName(f));
+  const now = performance.now(), i = RANGE.indexOf(m.o); if (a > .8) { if (lastF !== i) { lastF = i; dwell = now; } } else lastF = -1;
+  if (a > .8 && found.has(i)) say(noteName(m.o.f)); else if (a < .4) say(T.finHint, true); ticks(); wake();
+}
+strip.addEventListener('pointerdown', e => { e.preventDefault(); strip.setPointerCapture(e.pointerId); const r = strip.getBoundingClientRect(); slide((e.clientX - r.left) / r.width); strip.on = true; });
+strip.addEventListener('pointermove', e => { if (!strip.on) return; const r = strip.getBoundingClientRect(); slide((e.clientX - r.left) / r.width); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => strip.addEventListener(k, () => { strip.on = false; toneOff(); }));
+let sx = f2x(D.F[17]);
+strip.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const f = x2f(sx), c = RANGE.filter(o => d > 0 ? o.f > f * 1.002 : o.f < f * .998), o = d > 0 ? c[0] : c[c.length - 1]; if (o) { sx = f2x(o.f); slide(sx); clearTimeout(strip.k); strip.k = setTimeout(toneOff, 1400); } });
+
+/* голосом: чуємо висоту, шибка відповідає */
+const mic = { on: false, st: null, an: null, buf: null, t: 0, hit: 0, f: 0, lost: 0 }; let mine = null;
+function pitch(b, sr) {                       // автокореляція з параболічним уточненням
+  const n = b.length; let e = 0; for (let i = 0; i < n; i++) e += b[i] * b[i]; const rms = Math.sqrt(e / n); if (rms < .006) return { f: 0, rms: rms };
+  const lo = Math.floor(sr / 1050), hi = Math.min(Math.floor(sr / 72), n >> 1), m = n - hi; let best = 0, bl = 0; const c = new Float32Array(hi + 2);
+  let e0 = 0; for (let i = 0; i < m; i++) e0 += b[i] * b[i]; let e1 = 0; for (let i = lo; i < lo + m; i++) e1 += b[i] * b[i];
+  for (let l = lo; l <= hi; l++) { let s = 0; for (let i = 0; i < m; i++) s += b[i] * b[i + l]; c[l] = 2 * s / (e0 + e1 + 1e-9); e1 += b[l + m] * b[l + m] - b[l] * b[l]; if (c[l] > best) best = c[l]; }
+  if (best < .72) return { f: 0, rms: rms };
+  for (let l = lo + 1; l < hi; l++) if (c[l] > best * .90 && c[l] >= c[l - 1] && c[l] >= c[l + 1]) { bl = l; break; } if (!bl) return { f: 0, rms: rms };
+  const y0 = c[bl - 1], y1 = c[bl], y2 = c[bl + 1], d = (y0 - y2) / (2 * (y0 - 2 * y1 + y2) || 1); return { f: sr / (bl + d), rms: rms };
+}
+function micOff() { if (mic.st) mic.st.getTracks().forEach(t => t.stop()); mic.st = mic.an = null; if (mic.on) { mic.on = false; tone = null; } $('mic').textContent = T ? T.mic : ''; $('mic').classList.remove('live'); }
+async function micOn() {
+  if (mic.on) { micOff(); say(T.yours); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) { $('micNote').textContent = T.nomic; track('mic-none'); return; }
+  audio();
+  try { mic.st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
+  catch (e) { const no = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); $('micNote').textContent = no && window.top === window ? T.denied : T.nomic; track('mic-no'); return; }
+  const s = ctx.createMediaStreamSource(mic.st); mic.an = ctx.createAnalyser(); mic.an.fftSize = 4096; s.connect(mic.an); mic.src = s; mic.buf = new Float32Array(ctx.sampleRate > 30000 ? 2600 : 1600); mic.on = true; mic.hit = 0; mic.t = 0; mic.lost = 0; mic.since = performance.now(); stars(false);
+  $('mic').textContent = T.micStop; $('mic').classList.add('live'); $('micNote').textContent = T.micNote; say(T.listen, true); track('mic'); wake();
+}
+function hear(now) {
+  if (now - mic.t < 45 || !mic.an) return; const dt = Math.min(.2, (now - mic.t) / 1000); mic.t = now; const full = mic.full || (mic.full = new Float32Array(4096)); mic.an.getFloatTimeDomainData(full); mic.buf.set(full.subarray(4096 - mic.buf.length)); const p = pitch(mic.buf, ctx.sampleRate); $('mic').style.setProperty('--l', Math.min(1, Math.sqrt(p.rms) * 1.9).toFixed(2));
+  if (!p.f) { mic.lost += dt; mic.hit = Math.max(0, mic.hit - dt); if (mic.lost > .35) { tone = null; if (mic.lost > 2.4) say(p.rms < .006 ? T.quiet : T.listen, true); } return; }
+  mic.lost = 0; mic.f = mic.f && Math.abs(Math.log2(p.f / mic.f)) < .08 ? mic.f + .45 * (p.f - mic.f) : p.f; const f = mic.f, n = nearest(f), a = answer(f, n.o, .034);
+  tone = { f: f, eta: .034, amp: a > .3 ? Math.min(1, a * 1.08) : 0 };
+  if (a > .52) { mic.hit += dt; say(T.hold); if (mic.hit > 1.15) return caught(n.o); } else { mic.hit = Math.max(0, mic.hit - dt * .6); say(noteName(f) + '. ' + (n.c < 0 ? T.up : T.down2), true); }
+}
+function caught(o) { micOff(); tone = null; mine = { f: o.f, k: o.k }; settle(o); $('p-voice').hidden = true; $('p-res').hidden = false; say(T.res + noteName(o.f)); track('note'); if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch (e) {} }
+function settle(o) {                         // чиста власна форма цієї ноти
+  const I = F.I; I.fill(0); o.k.forEach(k => { const w = phi(k); for (let p = 0; p < GN; p++) I[p] += w[p] * w[p] / o.k.length; }); grad(); let n = calm ? 1 : 70, m = calm ? 300 : 4;
+  (function more() { if (tone || show || mic.on) return; if (F.I === I) step(.017, .00014, .16, m); draw(); if (--n > 0) requestAnimationFrame(more); })();
+}
+
+/* ---------- картка «Моя нота» ---------- */
+function cardImage() {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#12133a'); bg.addColorStop(.55, '#1b1d50'); bg.addColorStop(1, '#271f45'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const pw = 612, ph = Math.round(pw * AL), x = (W - pw) / 2, y = 52, s = document.createElement('canvas'); g.fillStyle = '#14163e'; g.fillRect(x, y, pw, ph); const sh = g.createLinearGradient(x, y, x + pw, y + ph); sh.addColorStop(.3, 'rgba(190,205,255,0)'); sh.addColorStop(.46, 'rgba(190,205,255,.11)'); sh.addColorStop(.6, 'rgba(190,205,255,0)'); g.fillStyle = sh; g.fillRect(x, y, pw, ph);
+  g.globalCompositeOperation = 'screen'; g.imageSmoothingQuality = 'high'; g.drawImage($('glow'), x, y, pw, ph); g.globalCompositeOperation = 'source-over'; painter(s, pw, ph)(true); g.drawImage(s, x, y); g.strokeStyle = '#c3c9f2'; g.lineWidth = 2; g.strokeRect(x, y, pw, ph);
+  const Q = D.qr[lang], m = Q.length, u = 7, q = u * (m + 6), qx = W - 64 - q, qy = H - 52 - q; g.fillStyle = '#fff'; g.beginPath(); if (g.roundRect) g.roundRect(qx, qy, q, q, 14); else g.rect(qx, qy, q, q); g.fill(); g.fillStyle = '#0e0f2b'; Q.forEach((r, j) => { for (let i = 0; i < m; i++) if (r[i] === '1') g.fillRect(qx + (i + 3) * u, qy + (j + 3) * u, u, u); });
+  const fit = (t, z, f, c, by) => { do g.font = f.replace('#', z); while (g.measureText(t).width > qx - 64 - 30 && --z); g.fillStyle = c; g.fillText(t, 64, by); }; g.textAlign = 'left';
+  fit(T.cardMy + noteName(mine.f), 104, '600 #px Cormorant, Georgia, serif', '#ffefcd', H - 206); fit(T.cardYour, 60, '400 #px Lora, Georgia, serif', '#ece9f7', H - 124); fit(T.cardIn, 34, '600 #px Manrope, sans-serif', '#b3b0d6', H - 60);
+  return c;
+}
+let blob = null, url = '';
+$('card').onclick = async () => {
+  await Promise.all(['600 80px Cormorant', '400 40px Lora', '600 20px Manrope'].map(f => document.fonts.load(f, 'Моя My'))).catch(() => {}); const c = cardImage(); track('card');
+  c.toBlob(b => { blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); $('pic').src = url; $('pic').alt = T.cardMy + noteName(mine.f); $('down').href = url; $('down').download = T.file; const file = window.File ? new File([b], T.file, { type: 'image/png' }) : null; $('share').hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] })); $('share').onclick = () => navigator.share({ files: [file], text: T.cardMy + noteName(mine.f) + '. ' + T.cardYour + ' https://damakren.github.io/shchedryk/' + (lang === 'en' ? 'en/' : '') }).then(() => track('shared')).catch(() => {}); $('picNote').textContent = T.picNote; $('sheet').hidden = false; $('shut').focus({ preventScroll: true }); }, 'image/png');
+};
+const shut = () => { $('sheet').hidden = true; $('card').focus({ preventScroll: true }); }; $('shut').onclick = shut; $('sheet').onclick = e => { if (e.target === $('sheet')) shut(); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) shut(); });
+$('retry').onclick = () => { $('p-res').hidden = true; $('p-voice').hidden = false; micOn(); };
+
+/* ---------- фігури в оповіданні ---------- */
+function figure(cv, k) {
+  const w = 168, h = Math.round(w * AL), S = D.stars; cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h), d = im.data, f = k === 's' ? null : phi(KEY[k]);
+  for (let y = 0, q = 0; y < h; y++) for (let x = 0; x < w; x++, q += 4) {
+    let v; if (f) { const a = x / (w - 1) * (GW - 1), b = y / (h - 1) * (GH - 1), i = Math.min(GW - 2, a | 0), j = Math.min(GH - 2, b | 0), u = a - i, t = b - j, p = j * GW + i, z = (f[p] * (1 - u) + f[p + 1] * u) * (1 - t) + (f[p + GW] * (1 - u) + f[p + GW + 1] * u) * t; v = Math.exp(-(z * z) / .022) * (.55 + .75 * Math.random()) + (Math.random() < .035 * Math.exp(-z * z) ? .55 : 0); }
+    else { v = 0; for (const s of S) { const a = (x / (w - 1) * 2 - 1 - s[0]) * w / 2, b = (y / (h - 1) * 2 - 1 - s[1]) * h / 2, r = Math.sqrt(a * a + b * b); v += 1.5 * Math.exp(-r * r / 5) + .30 * Math.exp(-r / 5) + .5 * (Math.exp(-Math.abs(a) * 1.6 - Math.abs(b) / 6) + Math.exp(-Math.abs(b) * 1.6 - Math.abs(a) / 6)); } if (Math.random() < .004) v += .4; }
+    const c = RGB[Math.max(0, Math.min(255, v * 190 | 0))]; d[q] = c[0]; d[q + 1] = c[1]; d[q + 2] = c[2]; d[q + 3] = c[3];
+  }
+  g.putImageData(im, 0, 0);
+}
+
+/* ---------- слова ---------- */
+function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function setLang(l, first) {
+  lang = l; T = window.TX[l]; document.documentElement.lang = l; document.title = T.doc; document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (e.dataset.t.startsWith('ft')) e.innerHTML = v; else e.textContent = v; }); $('sand').setAttribute('aria-label', T.pane); strip.setAttribute('aria-label', T.finLabel); keys(); ticks();
+  const box = $('text'); box.replaceChildren(); T.story.forEach(p => { if (p[0] === '#') { const f = el('div', 'figs' + (p.length === 2 ? ' one' : '')); [...p.slice(1)].forEach(k => { const c = el('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T.figAlt[k]); figure(c, k); f.append(c); }); box.append(f); } else box.append(p[0] === '~' ? el('p', 'sing', p.slice(1)) : el('p', '', p)); });
+  $('lot').replaceChildren(...T.lot.map(r => { const d = el('div'); d.append(el('dt', '', r[0]), el('dd', '', r[1])); return d; }));
+  $('list').replaceChildren(...T.roads.map(r => { const a = el('article', 'road'); a.append(el('h3', '', r.h), el('p', '', r.p)); if (r.q) a.append(el('blockquote', '', r.q), el('small', '', r.s)); const n = el('nav'); r.a.forEach(x => { const k = el('a', '', x[0]); k.href = x[1]; k.dataset.ev = x[2]; if (!/damakren\.github\.io/.test(x[1])) { k.target = '_blank'; k.rel = 'noopener'; } n.append(k); }); a.append(n); return a; }));
+  $('see').textContent = wantSong ? T.full : T.see; $('see').nextElementSibling.textContent = wantSong ? T.fullNote : T.seeNote; $('both').textContent = wantSong ? T.see : T.full;
+  $('today').hidden = Date.now() > Date.parse('2026-12-29T20:00:00Z'); if (!first) { store.set('lang', l); cap.dataset.k = ''; if (show) { if (show.full) sing(show.base + (performance.now() - show.t0) / 1000); return; } if (mode === 'intro') { write(); draw(); say(''); } else if (!$('p-res').hidden && mine) say(T.res + noteName(mine.f)); else say(cur === 'voice' ? T.yours : cur === 'syl' ? T.sylHint : T.finHint, cur !== 'voice'); }
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); track('lang-' + b.dataset.lang); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-ev]'); if (a) track(a.dataset.ev + '-' + lang); });
+
+/* ---------- початок ---------- */
+$('see').onclick = () => begin(wantSong ? 'full' : 'intro'); $('both').onclick = () => begin(wantSong ? 'intro' : 'full'); $('again').onclick = () => begin('intro'); $('full').onclick = () => begin('full'); $('stop').onclick = () => halt(); $('mic').onclick = micOn;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (show) halt(); micOff(); toneOff(); } });
+grains(9000); setLang(want, true);
+const day = new Date(); $('both').hidden = !(wantSong || store.get('seen') || (day.getMonth() === 11 && day.getDate() === 29)); tab('voice', true); resize();
+(document.fonts ? Promise.all([document.fonts.load('700 60px Lora', 'Щедрик'), document.fonts.load('700 60px Lora', 'seen')]) : Promise.resolve()).catch(() => {}).then(() => { if (mode === 'intro' && !show) { write(); draw(); } });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 160); });
+if (/github\.io$/.test(location.hostname)) { const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = 'https://damakren.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; document.head.append(s); }
+window.SHCH = { bench: n => { const r = {}, t = (k, f) => { const a = performance.now(); for (let i = 0; i < n; i++) f(); r[k] = +((performance.now() - a) / n).toFixed(2); }; t('paint', () => paint(dense)); t('glow', glow); for (let i = 0; i < N; i++) { px[i] = Math.random(); py[i] = Math.random(); } t('field', () => fieldKeys({ b: 1, a: .3, g: 0 })); t('step', () => step(.0001, 0, .17, 1)); t('freq', () => fieldFreq(300, .03, 1)); return r; }, D: D, state: () => ({ work: +work.toFixed(1), mode, cur, A: Object.assign({}, A), tone, gather, stars: starOn, N, found: found.size, t: show ? show.base + (performance.now() - show.t0) / 1000 : null, cap: cap.textContent }), pitch: pitch, seek: t => { show.au.currentTime = t; show.base = t; show.t0 = performance.now(); }, OWN: OWN, RANGE: RANGE, begin: begin, near: () => { let c = 0; for (let i = 0; i < N; i++) for (const s of D.stars) { const a = px[i] * 2 - 1 - s[0], b = (py[i] * 2 - 1 - s[1]) * AL; if (a * a + b * b < .029) { c++; break; } } return c / N; } };
+})();
+</script>
+</body>
+</html>
