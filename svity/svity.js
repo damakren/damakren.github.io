@@ -1,7 +1,7 @@
 /* Світи Данила Макаренка: спільне для всіх сторінок.
    «i» — що це і що тут робити · «Світи» — перехід між світами · перша підказка в 3D-світах ·
    «Як купити» там, де її немає в самій сторінці.
-   Новий світ: рядок у WORLDS, пояснення в INFO і картинка поруч із цим файлом. Інші сторінки чіпати не треба. */
+   Новий світ: рядок у WORLDS, пояснення в INFO і картинка поруч із цим файлом (куля — kulia.py; без кулі стане звичайна картинка). Інші сторінки чіпати не треба. */
 (function () {
 'use strict';
 var me = document.currentScript || document.querySelector('script[data-world]'), ds = me ? me.dataset : {};
@@ -16,16 +16,16 @@ function track(name) { try { if (window.goatcounter && window.goatcounter.count)
 
 /* ---------- світи ---------- */
 var WORLDS = [
-  { id: 'tri', pic: 'dorohy.jpg', x: 72, y: 56,
+  { id: 'tri', pic: 'dorohy.jpg', orb: 'k-tri.webp',
     uk: { n: 'Три дороги', d: 'Роздоріжжя всіх книжок: вогонь, дорога й зорі. Обери, куди йти.', p: '', h: '#uk' },
     en: { n: 'Three Roads', d: 'The crossroads of all the books: a fire, a road and the stars. Pick your way.', p: '', h: '#en' } },
-  { id: 'vohon', pic: 'vohon.jpg', x: 72, y: 94,
+  { id: 'vohon', pic: 'vohon.jpg', orb: 'k-vohon.webp',
     uk: { n: 'Розмови біля вогню', d: 'Крішна, Сковорода й чоловік на мотоциклі. Шістнадцять питань до тебе.', p: 'rozmovy/', h: '' },
     en: { n: 'By the Fire', d: 'Krishna, a wandering philosopher and a man on a motorcycle. Sixteen questions for you.', p: 'fireside/', h: '' } },
-  { id: 'horo', pic: 'horoskop.jpg', x: 72, y: 84,
+  { id: 'horo', pic: 'horoskop.jpg', orb: 'k-horo.webp',
     uk: { n: 'Гороскоп 2027', d: 'Коло дванадцяти знаків. Впиши день народження й побач, яким буде твій рік.', p: 'horoskop2027/', h: '#uk' },
     en: { n: 'Daily Horoscope 2027', d: 'A circle of twelve signs. Enter your birthday and see how your year begins.', p: 'horoskop2027/', h: '#en' } },
-  { id: 'shch', pic: 'shchedryk.jpg', x: 84, y: 50, till: '2027-01-15', season: { uk: 'Новорічне', en: 'New Year' },
+  { id: 'shch', pic: 'shchedryk.jpg', orb: 'k-shch.webp', till: '2027-01-15', season: { uk: 'Новорічне', en: 'New Year' },
     uk: { n: 'Щедрик, якого видно', d: 'Шибка, пісок і пісня. Заспівай, і шибка намалює твою ноту.', p: 'shchedryk/', h: '#uk' },
     en: { n: 'Carol of the Bells, made visible', d: 'A windowpane, sand and a song. Sing, and the pane draws your note.', p: 'shchedryk/en/', h: '#en' } }
 ];
@@ -38,19 +38,20 @@ uk: { info: 'Що це і що тут робити', infoS: 'Що тут роб�
 en: { info: 'What this is and what to do here', infoS: 'What to do', worlds: 'Worlds', worldsH: 'Worlds by Danylo Makarenko', worldsP: 'They open right here, no sign-up.',
   here: 'You are here', close: 'Close', ok: 'Got it', other: 'Other worlds', open: 'Opening…', alt: 'This world in Ukrainian: Розмови біля вогню' }
 };
-/* w — що це; s — кроки; t — якщо щось не так */
+/* w — що це; s — кроки (третє — лише на свята); t — якщо щось не так */
+var SEASON = Date.now() < Date.parse('2027-01-15');
 var INFO = {
 tri: {
 uk: { w: 'Роздоріжжя, від якого розходяться книжки Данила Макаренка: вогонь під старою грушею, дорога на захід сонця й коло дванадцяти знаків на пагорбі. Довкола 24 картини, і за кожною питання до тебе.',
   s: [['Обери дорогу.', 'Унизу три кнопки: «Вогонь», «Дорога», «Зорі».'],
-    ['Роззирнись.', 'Веди пальцем по екрану, і світ повернеться. Двома пальцями — ближче й далі.'],
+    ['Роззирнись.', 'Веди пальцем по екрану, і світ повернеться. Двома пальцями — ближче й далі.', 'Між вогнем і зорями знайди вікно, біля якого йде сніг.'],
     ['Торкнися картини.', 'За нею питання й уривок із книжки. «Слухати» прочитає вголос, «Надіслати другові» поділиться саме цією картиною.'],
     ['Знайди свій знак.', 'У «Зорях» впиши день народження й побач, яким він буде у 2027-му.'],
     ['Захотілося далі?', '«Книжки» вгорі: там усі видання. «Як купити» розкаже крок за кроком, зокрема як отримати книжку в Україні.']],
   t: ['Значок гучномовця вгорі вмикає й вимикає звук. Кнопка з рисками показує все списком.', 'Уривки читає штучний голос.'] },
 en: { w: 'The crossroads where Danylo Makarenko’s books part ways: a fire under an old pear tree, a road into the sunset and a circle of twelve signs on a hill. There are 24 paintings around you, and each one has a question for you.',
   s: [['Pick a road.', 'Three buttons at the bottom: “The fire,” “The road,” “The stars.”'],
-    ['Look around.', 'Drag across the screen and the world turns. Pinch to move closer or farther.'],
+    ['Look around.', 'Drag across the screen and the world turns. Pinch to move closer or farther.', 'Between the fire and the stars, find the window where it’s snowing.'],
     ['Tap a painting.', 'You get a question and a passage from the book. “Listen” reads it aloud, “Send to a friend” shares that very painting.'],
     ['Find your sign.', 'In “The stars,” enter your birthday and see what kind of day it will be in 2027.'],
     ['Want the rest?', '“Books” at the top has every edition, and “How to buy” explains it step by step.']],
@@ -60,14 +61,14 @@ vohon: {
 uk: { w: 'Нічний степ, вогонь і двоє, що говорять про головне: Крішна і Сковорода. Довкола шістнадцять картин із книжки «Як жити своє найкраще життя і нічого не робити». За кожною — іскра: питання до тебе й уривок їхньої розмови.',
   s: [['Роззирнись.', 'Веди пальцем по екрану, і світ повернеться довкола вогню. Двома пальцями — ближче й далі.'],
     ['Торкнися картини.', 'Відкриється іскра. Прочитай питання й не поспішай: відповідь у кожного своя.'],
-    ['Іди від іскри до іскри.', '«Наступна іскра» веде далі, а лічильник унизу показує, скільки вже відкрито.'],
+    ['Іди від іскри до іскри.', '«Наступна іскра» веде далі, а лічильник унизу показує, скільки вже відкрито. За шістнадцятою чекає ще одна.'],
     ['Зачепило?', 'Натисни «Посилання» й надішли іскру тому, з ким хочеш про це поговорити.'],
     ['Захотілося дочитати?', '«Книжка» вгорі: там усі видання і як їх замовити, зокрема в Україну.']],
   t: ['Значок гучномовця вгорі вмикає й вимикає звук вогню. Кнопка з рисками показує всі іскри списком.'] },
 en: { w: 'A night steppe, a fire and two who talk about what matters most: Krishna and Skovoroda, Ukraine’s wandering philosopher. Around them stand sixteen paintings from the book “Nothing to Do but Live.” Behind each one is a spark: a question for you and a piece of their conversation.',
   s: [['Look around.', 'Drag across the screen and the world turns around the fire. Pinch to move closer or farther.'],
     ['Tap a painting.', 'A spark opens. Read the question and take your time: everyone has their own answer.'],
-    ['Go from spark to spark.', '“Next spark” takes you on, and the counter below shows how many you’ve opened.'],
+    ['Go from spark to spark.', '“Next spark” takes you on, and the counter below shows how many you’ve opened. There’s one more waiting after the sixteenth.'],
     ['Did one hit home?', 'Tap “Link” and send the spark to someone you’d like to talk about it with.'],
     ['Want to read on?', '“The book” at the top has every edition and how to order it.']],
   t: ['The speaker button at the top turns the sound of the fire on and off. The button with lines shows all the sparks as a list.'] }
@@ -75,13 +76,13 @@ en: { w: 'A night steppe, a fire and two who talk about what matters most: Krish
 horo: {
 uk: { w: 'Дванадцять знаків зодіаку стоять колом під зорями. Кожен каже, з чого почнеться його 2027-й, словами з книжки «Гороскоп 2027 на кожен день».',
   s: [['Впиши день народження', 'й натисни «Відкрити мій 2027». Побачиш свій знак і дізнаєшся, яким буде твій день народження: вдалим, звичайним чи складним.'],
-    ['Увійди в коло.', 'Веди пальцем по екрану, щоб роззирнутися, і торкайся знаків: свого, маминого, чийого захочеш.'],
+    ['Увійди в коло.', 'Веди пальцем по екрану, щоб роззирнутися, і торкайся знаків: свого, маминого, чийого захочеш. Сонце з обличчям стоїть там, де воно сьогодні, і щодня посувається до наступного знака.'],
     ['Послухай або надішли.', 'У картці знака «Слухати» читає вголос, а «Надіслати другові» відкриє йому саме цей знак.'],
     ['А решта 364 дні?', 'Вони в книжці: кнопка «Книжка» вгорі. Як купити, розписано крок за кроком.']],
   t: ['Значок гучномовця вгорі вмикає й вимикає звук. Кнопка з рисками показує всі знаки списком.', 'Знаки озвучує штучний голос.'] },
 en: { w: 'Twelve zodiac signs stand in a circle under the stars. Each one tells how its 2027 begins, in the words of the book “Daily Horoscope 2027.”',
   s: [['Enter your birthday', 'and tap “Open my 2027.” You’ll see your sign and what kind of day your birthday will be: good, ordinary or tricky.'],
-    ['Enter the circle.', 'Drag to look around and tap the signs: yours, your mom’s, anyone’s.'],
+    ['Enter the circle.', 'Drag to look around and tap the signs: yours, your mom’s, anyone’s. The Sun with a face stands where it is today, and every day it moves toward the next sign.'],
     ['Listen or send.', 'On a sign’s card, “Listen” reads aloud, and “Send to a friend” opens that very sign for them.'],
     ['And the other 364 days?', 'They’re in the book: tap “The book” at the top. How to buy it is explained step by step.']],
   t: ['The speaker button at the top turns the sound on and off. The button with lines shows all the signs as a list.', 'The signs are read by an AI voice.'] }
@@ -92,19 +93,21 @@ uk: { w: 'Віконна шибка, а на ній пісок. Коли скл�
     ['Знайди свою ноту.', 'Натисни «Заспівати», дозволь мікрофон і тягни «а-а-а» на одній висоті, доки не з’явиться «Є! Тримай…». Голос нікуди не надсилається.'],
     ['Не хочеш співати?', 'Обери «Складами» й торкайся складів. Або «Пальцем»: веди по лінії, і скло озветься на свої ноти.'],
     ['Візьми картку для друга.', 'На ній твоя нота й код. Друг наведе на код камеру телефону й знайде свою.'],
-    ['Заспівай усю.', '«Увесь „Щедрик“ зі словами» підсвічує склад за складом.']],
+    ['Заспівай усю.', '«Увесь „Щедрик“ зі словами» підсвічує склад за складом, а за шибкою тим часом світлішає.'],
+    ['Хочеш погратися?', 'Відкрий «Гру» й веди пальцем по шибці: пісок тікає туди, де тихо. З кожним тихим місцем шибка відтає, і за нею проступає картина. На дванадцятому прилетить ластівка зі сторінкою з книжки, а картину можна надіслати як листівку.']],
   t: ['Сторінка тебе не чує? Відкрий її в Chrome або Safari: усередині Facebook чи Instagram мікрофон буває недоступний.', 'Немає звуку на iPhone? Вимкни беззвучний режим.'] },
 en: { w: 'A windowpane with sand on it. When the glass rings, the sand runs from the places that tremble and settles where the glass is still. That’s why every note has a picture of its own, and why you can see a song: “Carol of the Bells,” which Ukrainians call Shchedryk.',
   s: [['Watch.', 'Turn the sound on, tap “See it” and just look for 31 seconds.'],
     ['Find your note.', 'Tap “Sing,” allow the microphone and hold “aaah” on one pitch until you see “That’s it!” Your voice isn’t sent anywhere.'],
     ['Rather not sing?', 'Choose “By syllable” and tap the syllables. Or “By finger”: slide along the line, and the glass answers to its own notes.'],
     ['Take a card for a friend.', 'It has your note and a code. Your friend points a phone camera at the code and finds theirs.'],
-    ['Sing it all.', '“The whole song, with words” lights up every syllable.']],
+    ['Sing it all.', '“The whole song, with words” lights up every syllable, and little by little it grows light behind the pane.'],
+    ['Want to play?', 'Open “Game” and slide your finger over the pane: the sand runs to where it’s quiet. With every quiet place the glass thaws, and a picture shows through. At the twelfth, a swallow brings a page from a book you pick, and you can send the picture as a card.']],
   t: ['The page can’t hear you? Open it in Chrome or Safari: inside Facebook or Instagram the microphone may be unavailable.', 'No sound on an iPhone? Turn silent mode off.'] }
 }
 };
 /* на комп'ютері замість пальців — мишка */
-var MOUSE = { uk: [['Веди пальцем по екрану', 'Тягни мишкою'], ['Двома пальцями', 'Коліщатком']], en: [['Drag across the screen', 'Drag with the mouse'], ['Drag to look', 'Drag with the mouse to look'], ['Pinch to move', 'Scroll to move']] };
+var MOUSE = { uk: [['Веди пальцем по екрану', 'Тягни мишкою'], ['веди пальцем по шибці', 'веди мишкою по шибці'], ['Двома пальцями', 'Коліщатком']], en: [['Drag across the screen', 'Drag with the mouse'], ['slide your finger over the pane', 'move the mouse over the pane'], ['Drag to look', 'Drag with the mouse to look'], ['Pinch to move', 'Scroll to move']] };
 function hand(x, l) { return touch ? x : MOUSE[l].reduce(function (t, m) { return t.replace(m[0], m[1]); }, x); }
 /* перша підказка: роззирнись → торкнись → нагадати про «i» */
 var COACH = {
@@ -152,26 +155,30 @@ var CSS = [
 '.sv-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}',
 '.sv-go,.sv-al{min-height:48px;border-radius:24px;padding:0 22px;font:700 15px/1.2 var(--fu);cursor:pointer;border:1px solid var(--ln);background:none;color:var(--in);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}',
 '.sv-go{background:var(--a);border-color:var(--a);color:var(--on1)}',
-'.sv :focus-visible,.sv-btns :focus-visible{outline:2px solid var(--a);outline-offset:3px}',
-/* плитки світів */
-'.sv-ws{display:grid;gap:11px;margin-top:16px}',
-'.sv-w{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(112px,17.5vh,150px);padding:14px 30% 14px 16px;border-radius:16px;overflow:hidden;border:1px solid var(--ln);color:#fff;text-decoration:none;background:#0a0b18;isolation:isolate}',
-'.sv-w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y);z-index:-2}',
-'.sv-w::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,8,20,.94) 0%,rgba(7,8,20,.84) 38%,rgba(7,8,20,.18) 78%,rgba(7,8,20,0))}',
-'.sv-w b{font:600 clamp(20px,5.8vw,28px)/1.08 var(--fd);color:var(--a);text-wrap:balance}.sv-vohon .sv-w b{font-weight:400}',
-'.sv-w span{font:400 14.5px/1.38 var(--fr);margin-top:5px;text-shadow:0 1px 6px #05060e}',
-'.sv-w i{position:absolute;right:10px;top:10px;font:700 12px/1 var(--fu);padding:6px 10px;border-radius:12px;background:rgba(7,8,20,.82);color:var(--a);border:1px solid var(--a)}',
-'.sv-w.me{border:2px solid var(--a)}.sv-w.me img{filter:saturate(.55) brightness(.7)}',
-'a.sv-w:hover{border-color:var(--a)}',
-'@media(min-width:620px){.sv-ws{grid-template-columns:1fr 1fr;gap:14px}}@media(min-width:1000px){.sv-ws{grid-template-columns:repeat(4,minmax(0,1fr))}}',
-'@media(min-width:620px) and (min-height:561px),(min-width:1000px){.sv-w{display:grid;align-content:start;min-height:0;padding:0 0 16px;background:rgba(255,255,255,.035)}.sv-w::before{display:none}.sv-w img{position:static;z-index:0;height:auto;aspect-ratio:16/10;object-position:var(--x) var(--y)}.sv-w b,.sv-w span{padding:0 16px}.sv-w b{margin-top:12px;font-size:25px}.sv-w span{text-shadow:none;color:var(--in)}}',
+'.sv :focus-visible,.sv-btns :focus-visible{outline:2px solid var(--a);outline-offset:3px}.sv h2:focus-visible{outline:0}',
+/* світи — скляні кулі: у кожній свій світ */
+'.sv-worlds{background:linear-gradient(rgba(6,8,24,.90),rgba(6,8,24,.70) 30%,rgba(6,8,24,.78) 70%,rgba(6,8,24,.94)),url(' + OWN + 'zala.webp) 50% 100%/cover,#070a1c}',
+'.sv-ws{display:grid;gap:clamp(6px,1.6vh,16px);margin-top:clamp(12px,2.2vh,22px)}',
+'.sv-w{display:grid;grid-template-columns:clamp(92px,16.4vh,150px) 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;align-items:center;color:#fff;text-decoration:none;border-radius:70px 22px 22px 70px}',
+'.sv-w img{grid-row:1/-1;width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;transition:transform .35s}',
+'.sv-w b{grid-column:2;grid-row:2;font:600 clamp(22px,6vw,28px)/1.08 var(--fd);color:var(--a);text-wrap:balance}.sv-vohon .sv-w b{font-weight:400}',
+'.sv-w span{grid-column:2;grid-row:3;font:400 15px/1.38 var(--fr);margin-top:4px;text-shadow:0 1px 6px #05060e}',
+'.sv-w i{grid-column:2;grid-row:4;justify-self:start;margin-top:6px;font:700 12px/1.2 var(--fu);color:var(--a)}',
+'.sv-w.me img{filter:saturate(.6) brightness(.72);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a)}.sv-w.me b,.sv-w.me span{opacity:.78}',
+'a.sv-w:hover img{transform:scale(1.05)}a.sv-w:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}',
+'@media(min-width:620px){.sv-ws{grid-template-columns:1fr 1fr;gap:26px 30px}}',
+'@media(min-width:900px) and (min-height:560px){.sv-ws{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}.sv-w{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;align-content:start;text-align:center;border-radius:22px}.sv-w img{grid-row:auto;width:min(100%,210px)}.sv-w b,.sv-w span,.sv-w i{grid-column:1;grid-row:auto}.sv-w b{margin-top:16px;font-size:26px}.sv-w i{justify-self:center}}',
+'@media(max-height:500px){.sv-w{grid-template-columns:96px 1fr}.sv-w span{font-size:14px}}',
 '@media(min-width:760px) and (min-height:600px){.sv{margin:auto;width:min(92vw,720px);height:fit-content;max-height:90vh;border:1px solid var(--ln);border-radius:22px}.sv.wide{width:min(94vw,1100px)}.sv-in{padding:22px 30px 30px}.sv{font-size:17px}}',
-/* двері: обраний світ відкривається на весь екран, поки вантажиться сторінка */
-'.sv-door{position:fixed;inset:0;z-index:5;background:#05060e;clip-path:inset(var(--dt) var(--dr) var(--db) var(--dl) round 16px);transition:clip-path .55s cubic-bezier(.4,0,.1,1)}',
-'.sv-door.on{clip-path:inset(0 0 0 0 round 0)}',
-'.sv-door img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}',
-'.sv-door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,14,.92),rgba(5,6,14,.15) 70%)}',
-'.sv-door p{position:absolute;z-index:1;left:24px;right:24px;bottom:16%;margin:0 auto;max-width:none;text-align:center;font:600 clamp(32px,9vw,54px)/1.08 var(--fd);color:var(--a);text-wrap:balance}.sv-vohon .sv-door p{font-weight:400}',
+/* двері: зала зі скляною кулею, у кулі — обраний світ; летимо всередину, а сторінка тим часом вантажиться. Куля на картині: центр 47,95 % × 33,98 %, півосі 25,5 % × 17,8 % */
+'.sv-door{position:fixed;inset:0;z-index:5;overflow:hidden;background:#05060e;opacity:0;transition:opacity .28s}.sv-door.on{opacity:1}',
+'.sv-hall{position:absolute;left:50%;width:max(100vw,66.67vh);aspect-ratio:2/3;margin-left:calc(max(100vw,66.67vh)*-.4795);top:min(0px,calc(42vh - max(100vw,66.67vh)*.5097));transform-origin:47.95% 33.98%;transform:scale(1)}',
+'.sv-door.on .sv-hall{transform:scale(4.4);transition:transform 1.7s cubic-bezier(.55,.02,.75,.55)}',
+'@media(orientation:landscape){.sv-door.on .sv-hall{transform:scale(2.7)}}',
+'.sv-hall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+'.sv-hall>.o{inset:auto;left:22.4%;top:16.1%;width:51.1%;height:35.75%;object-fit:fill}',
+'.sv-door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,14,.94),rgba(5,6,14,.5) 26%,rgba(5,6,14,0) 52%)}',
+'.sv-door p{position:absolute;z-index:1;left:24px;right:24px;bottom:13%;margin:0 auto;max-width:none;text-align:center;font:600 clamp(32px,9vw,54px)/1.08 var(--fd);color:var(--a);text-wrap:balance;text-shadow:0 2px 18px #05060e}.sv-vohon .sv-door p{font-weight:400}',
 '.sv-door small{display:block;margin-top:12px;font:600 15px/1.4 var(--fu);color:#fff}',
 /* перша підказка */
 '.sv-coach{box-sizing:border-box;position:fixed;left:50%;transform:translateX(-50%);z-index:6;width:max-content;max-width:min(90vw,480px);display:flex;align-items:center;gap:14px;padding:13px 20px 13px 16px;border-radius:26px;border:1px solid var(--a);background:rgba(8,8,18,.9);color:var(--in);font:600 16px/1.35 var(--fu);pointer-events:none;opacity:0;transition:opacity .35s;box-shadow:0 10px 40px rgba(0,0,0,.45)}',
@@ -239,16 +246,16 @@ function draw() {
   var l = L(), t = UI[l], h = '';
   if (view === 'info') {
     var i = INFO[HERE][l];
-    h = top(t.info) + '<p>' + esc(i.w) + '</p><ol class="sv-st">' + i.s.map(function (s) { return '<li><b>' + esc(s[0]) + '</b> ' + esc(hand(s[1], l)) + '</li>'; }).join('') + '</ol><div class="sv-t">' + i.t.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
+    h = top(t.info) + '<p>' + esc(i.w) + '</p><ol class="sv-st">' + i.s.map(function (s) { return '<li><b>' + esc(s[0]) + '</b> ' + esc(hand(s[1], l)) + (s[2] && SEASON ? ' ' + esc(s[2]) : '') + '</li>'; }).join('') + '</ol><div class="sv-t">' + i.t.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
       '</div><div class="sv-row"><button type="button" class="sv-go" data-do="close">' + t.ok + '</button><button type="button" class="sv-al" data-do="worlds">' + t.other + '</button></div>';
   } else if (view === 'worlds') {
     h = top(t.worldsH, t.worldsP) + '<div class="sv-ws">' + WORLDS.map(function (w) {
       var me = w.id === HERE, chip = me ? t.here : w.season && Date.now() < Date.parse(w.till) ? w.season[l] : '';
-      var inner = '<img src="' + OWN + w.pic + '" alt="" style="--x:' + w.x + '%;--y:' + w.y + '%">' + (chip ? '<i>' + esc(chip) + '</i>' : '') + '<b>' + esc(w[l].n) + '</b><span>' + esc(w[l].d) + '</span>';
+      var inner = '<img src="' + OWN + (w.orb || w.pic) + '" width="480" height="480" alt=""><b>' + esc(w[l].n) + '</b><span>' + esc(w[l].d) + '</span>' + (chip ? '<i>' + esc(chip) + '</i>' : '');
       return me ? '<div class="sv-w me" aria-current="page">' + inner + '</div>' : '<a class="sv-w" data-w="' + w.id + '" href="' + url(w, l) + '">' + inner + '</a>';
     }).join('') + '</div>' + (HERE === 'vohon' ? '<div class="sv-row"><a class="sv-al" href="' + url(WORLDS[1], l === 'uk' ? 'en' : 'uk') + '" lang="' + (l === 'uk' ? 'en' : 'uk') + '">' + t.alt + '</a></div>' : '');
   } else if (view === 'how') h = guide();
-  box.innerHTML = '<div class="sv-in">' + h + '</div>'; box.classList.toggle('wide', view === 'worlds');
+  box.innerHTML = '<div class="sv-in">' + h + '</div>'; box.classList.toggle('wide', view === 'worlds'); box.classList.toggle('sv-worlds', view === 'worlds');
 }
 function show(v) {
   if (!box) make(); view = v; draw(); box.scrollTop = 0; coachHide();
@@ -256,14 +263,15 @@ function show(v) {
   else focus('h2');
   track((v === 'info' ? 'i-' : v === 'worlds' ? 'svity-' : 'how-') + HERE + '-' + L());
 }
-/* перехід: картинка світу розгортається на весь екран, а сторінка тим часом вантажиться */
+/* перехід: летимо в кулю обраного світу, а сторінка тим часом вантажиться */
 function leave(a) {
-  var id = a.getAttribute('data-w'), w = WORLDS.filter(function (x) { return x.id === id; })[0], l = L(), r = a.getBoundingClientRect(), d = el('div', 'sv-door');
-  d.style.setProperty('--dt', r.top + 'px'); d.style.setProperty('--dl', r.left + 'px'); d.style.setProperty('--dr', (innerWidth - r.right) + 'px'); d.style.setProperty('--db', (innerHeight - r.bottom) + 'px');
-  d.innerHTML = '<img src="' + OWN + w.pic + '" alt=""><p role="status">' + esc(w[l].n) + '<small>' + UI[l].open + '</small></p>'; box.append(d);
+  var id = a.getAttribute('data-w'), w = WORLDS.filter(function (x) { return x.id === id; })[0], l = L(), d = el('div', 'sv-door');
+  d.innerHTML = '<div class="sv-hall"><img src="' + OWN + 'zala.webp" alt=""><img class="o" src="' + OWN + (w.orb || w.pic) + '" alt=""></div><p role="status">' + esc(w[l].n) + '<small>' + UI[l].open + '</small></p>'; box.append(d);
   track('go-' + id + '-' + HERE); void d.offsetWidth; d.classList.add('on');
-  setTimeout(function () { location.href = a.href; }, 120);
+  setTimeout(function () { location.href = a.href; }, 300);
 }
+/* сторінка сама просить перейти: новорічне вікно в «Трьох дорогах» */
+document.addEventListener('svity:go', function (e) { show('worlds'); var a = box.querySelector('[data-w="' + e.detail + '"]'); if (a) leave(a); });
 /* поки вікно відкрите, клавіші належать йому, а не світові під ним */
 window.addEventListener('keydown', function (e) { if (box && box.open) e.stopImmediatePropagation(); }, true);
 window.addEventListener('pageshow', function (e) { if (e.persisted && box) { box.querySelectorAll('.sv-door').forEach(function (d) { d.remove(); }); if (box.open) box.close(); } });

@@ -236,6 +236,7 @@ body:has(#intro:not([hidden])):not(:has(#card:not([hidden]),#list:not([hidden]),
   .icon-btn { width: 38px; height: 38px; } .book-btn { height: 38px; font-size: 13.5px; }
 }
 @media (max-width: 380px) { .hud .yr { display: none; } }
+.toast { width: max-content; max-width: min(86vw, 430px); text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -982,7 +983,7 @@ window.addEventListener('keydown', function (e) {
 W.onLang = function () {
   fillForm(); renderList(); updateDays(); updateSeen(); setLinks();
   if (!$('card').hidden && current >= 0) fillCard(current);
-  if (has3D) relabelFrames();
+  if (has3D) { relabelFrames(); if (sunLabel) { var old = sunLabel.material.map; sunLabel.material.map = sunLabelTexture(); old.dispose(); } }
 };
 
 /* ---------- маршрути ---------- */
@@ -1254,6 +1255,72 @@ function buildMist() {
   }
 }
 
+/* ---------- сонце й кінь: з картини автора «Вогняний Кінь» ----------
+   Сонце стоїть там, де воно сьогодні на зодіаку, і щодня посувається на градус до наступного знака. Кінь — рік, що добігає. */
+var SVITY = '../svity/', sunHit = null, sunGlow = null, sunLabel = null, horse = null, horseNext = 0, horseSaid = false;
+var SUN_IN = { uk: ['в Овні', 'в Тельці', 'в Близнюках', 'в Раку', 'в Леві', 'в Діві', 'в Терезах', 'в Скорпіоні', 'в Стрільці', 'в Козерозі', 'у Водолії', 'в Рибах'] }, sunLit = { value: 0.3 };
+function sunLon() { var n = Date.now() / 864e5 + 2440587.5 - 2451545, g = (357.528 + 0.9856003 * n) * Math.PI / 180, l = 280.46 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g); return ((l % 360) + 360) % 360; }
+function sunAngle() { return Math.PI / 2 - (sunLon() / 360 - 0.5 / N) * TAU; }
+function sunSign() { var d = new Date(); return signFor(d.getMonth() + 1, d.getDate()); }
+function skyAt(a, el, r) { return new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), -Math.sin(a) * Math.cos(el)).multiplyScalar(r); }
+function picTexture(im) { var t = new THREE.Texture(im); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }
+var VS_UV = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+function sunLabelTexture() {
+  var c = document.createElement('canvas'); c.width = 820; c.height = 116; var g = c.getContext('2d');
+  var tx = W.lang === 'uk' ? 'Сонце сьогодні ' + SUN_IN.uk[sunSign()] : 'The Sun is in ' + SIGNS[sunSign()].en.name + ' today';
+  g.font = '600 66px "Cormorant Garamond", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; var w = Math.min(812, g.measureText(tx).width + 76);
+  g.fillStyle = 'rgba(9,7,18,0.78)'; g.beginPath(); if (g.roundRect) g.roundRect(410 - w / 2, 4, w, 108, 54); else g.rect(410 - w / 2, 4, w, 108); g.fill(); g.fillStyle = '#ffe3a6'; g.fillText(tx, 410, 56, 780);
+  var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+function buildSun(im) {
+  var a = sunAngle(), el = 0.315, size = 66, p = skyAt(a, el, 190);
+  var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTexture([[0, 'rgba(255,176,84,0.55)'], [0.22, 'rgba(255,140,60,0.26)'], [0.6, 'rgba(200,90,60,0.07)'], [1, 'rgba(160,70,70,0)']], 256), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
+  glow.position.copy(skyAt(a, el, 196)); glow.scale.set(210, 170, 1); scene.add(glow); sunGlow = glow.material;
+  var disc = new THREE.Mesh(new THREE.CircleGeometry(size / 2 * 0.385, 56), new THREE.MeshBasicMaterial({ color: 0x120804, fog: false })); disc.position.copy(skyAt(a, el, 193)); disc.lookAt(0, 2.3, 0); scene.add(disc);   // зорі й сузір’я не просвічують крізь обличчя
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.ShaderMaterial({
+    uniforms: { map: { value: picTexture(im) }, time: uniforms.time, live: { value: W.reduceMotion ? 0 : 1 }, lit: sunLit }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, vertexShader: VS_UV,
+    fragmentShader: ['uniform sampler2D map; uniform float time; uniform float live; uniform float lit; varying vec2 vUv;',
+      'void main(){ vec2 p = vUv * 2.0 - 1.0; float r = length(p), t = time * live, k = smoothstep(0.375, 0.41, r);',
+      ' float a = t * 0.022 + k * 0.05 * sin(r * 9.0 - t * 1.1); float c = cos(a), s = sin(a); vec2 q = mat2(c, -s, s, c) * p; q *= 1.0 + 0.035 * sin(t * 0.8 + atan(p.y, p.x) * 6.0);',   /* промені поволі йдуть колом і дихають, обличчя стоїть */
+      ' vec3 col = mix(texture2D(map, p * 0.5 + 0.5).rgb, texture2D(map, q * 0.5 + 0.5).rgb, k);',
+      ' gl_FragColor = vec4(col * lit * (0.92 + 0.05 * sin(t * 1.7) + 0.03 * sin(t * 4.3)), 1.0); }'].join('\n') }));
+  m.position.copy(p); m.lookAt(0, 2.3, 0); scene.add(m);
+  sunHit = new THREE.Mesh(new THREE.CircleGeometry(size * 0.36, 24), new THREE.MeshBasicMaterial({ visible: false })); sunHit.position.copy(p); sunHit.lookAt(0, 2.3, 0); sunHit.userData.index = sunSign(); scene.add(sunHit);
+  sunLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunLabelTexture(), transparent: true, depthWrite: false, fog: false, toneMapped: false })); sunLabel.scale.set(50, 50 * 116 / 820, 1); sunLabel.position.copy(skyAt(a, el - 0.128, 188)); sunLabel.renderOrder = 5; scene.add(sunLabel);
+}
+function buildHorse(im) {
+  horse = new THREE.Mesh(new THREE.PlaneGeometry(56, 56 * im.naturalHeight / im.naturalWidth), new THREE.ShaderMaterial({
+    uniforms: { map: { value: picTexture(im) }, time: uniforms.time, p: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, vertexShader: VS_UV,
+    fragmentShader: ['uniform sampler2D map; uniform float time; uniform float p; varying vec2 vUv;',
+      'float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }',
+      'float n(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }',
+      'void main(){ vec3 c = texture2D(map, vUv).rgb; float z = n(vUv * 26.0) * 0.6 + n(vUv * 61.0) * 0.4;',
+      ' float come = smoothstep(0.0, 0.16, clamp(p / 0.2, 0.0, 1.0) * 1.7 - (1.0 - vUv.x) - z * 0.5), go = clamp((p - 0.72) / 0.28, 0.0, 1.0) * 1.75 - vUv.x - z * 0.55, left = 1.0 - smoothstep(0.0, 0.14, go);',   /* з’являється від голови, розсипається на іскри від хвоста */
+      ' float edge = smoothstep(-0.10, 0.03, go) * left; float spark = step(0.72, h(floor(vUv * 150.0) + floor(time * 9.0))) * edge;',
+      ' gl_FragColor = vec4(c * come * left * 0.86 * (1.0 + 0.16 * sin(time * 8.0 + vUv.x * 9.0)) + c * edge * 0.9 + vec3(1.0, 0.72, 0.32) * spark * step(0.12, c.r) * come, 1.0); }'].join('\n') }));
+  horse.visible = false; horse.userData = { t0: 0, a0: 0 }; scene.add(horse);
+}
+function hoofs() {                             // тупіт здалеку: наближається й віддаляється
+  var S = W.sound; if (!S.on || !S.ctx) return; var c = S.ctx, t0 = c.currentTime + 0.4, out = c.createGain(); out.gain.value = 0.5; out.connect(S.master);
+  for (var i = 0; i < 16; i++) { var far = Math.sin(Math.PI * (i + 1) / 17); [0, 0.11, 0.2].forEach(function (d, j) {
+    var t = t0 + i * 0.5 + d, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(j === 2 ? 150 : 118, t); o.frequency.exponentialRampToValueAtTime(52, t + 0.09);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.34 * far * (j === 2 ? 1 : 0.6), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0006, t + 0.13); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.16); }); }
+}
+function horseTick(now, t) {
+  if (sunGlow) { sunLit.value += (($('intro').hidden ? 1 : 0.4) - sunLit.value) * 0.03; sunGlow.opacity = sunLit.value; sunLabel.material.opacity = $('intro').hidden ? Math.min(1, sunLabel.material.opacity + 0.03) : 0; }   // за вступом сонце тьмяне, щоб не заважати читати; увійшов — розгоряється
+  if (!horse || W.reduceMotion || Date.now() > Date.UTC(2027, 1, 5, 22)) return;   // 6 лютого 2027 настає рік Кози
+  var free = $('intro').hidden && $('card').hidden && $('list').hidden && $('book').hidden && $('guide').hidden && !document.querySelector('dialog[open]') && !document.body.classList.contains('sv-c');
+  if (!horse.visible) {
+    if (!free) { if (horseNext < now + 5000) horseNext = now + 5000; return; }
+    if (now < horseNext) return;
+    horse.visible = true; horse.userData.t0 = now; horse.userData.a0 = view.theta + 0.5; horseNext = now + 90000; hoofs();
+    if (!horseSaid) { horseSaid = true; W.toast(W.lang === 'uk' ? 'Вогняний Кінь добігає свій рік. 6 лютого прийде Коза.' : 'The Fire Horse is running out its year. The Goat takes over on February 6.', 6500); W.track('horse'); }
+  }
+  var p = (now - horse.userData.t0) / 9000; if (p >= 1) { horse.visible = false; return; }
+  var a = horse.userData.a0 - p * 1.02, gait = Math.sin(t * 6.283 / 0.5 * 0.5), el = 0.40 + 0.05 * Math.sin(p * Math.PI) + 0.011 * gait;
+  horse.position.copy(skyAt(a, el, 182)); horse.lookAt(0, 2.3, 0); horse.rotateZ(0.05 + 0.075 * Math.cos(t * 6.283 / 0.5 * 0.5)); horse.material.uniforms.p.value = p;
+}
+
 /* ---------- камера й керування ---------- */
 function placeCamera() {
   var eyeR = 3.7, th = view.theta;
@@ -1265,7 +1332,7 @@ function placeCamera() {
 var pointers = new Map(), drag = null, pinch0 = 0, fov0 = 0, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hoverIndex = -1;
 function pick(x, y) {
   var r = renderer.domElement.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
-  ray.setFromCamera(ndc, camera); var hit = ray.intersectObjects(frameMeshes, false)[0]; return hit ? hit.object.userData.index : -1;
+  ray.setFromCamera(ndc, camera); var hit = ray.intersectObjects(sunHit ? frameMeshes.concat(sunHit) : frameMeshes, false)[0]; return hit ? hit.object.userData.index : -1;
 }
 function bindControls() {
   var el = renderer.domElement;
@@ -1322,6 +1389,7 @@ function tick() {
     u.mesh.material.color.setScalar(seen && i !== sel ? 0.82 : 1);
   });
   consts.forEach(function (c, i) { var target = i === sel ? 1 : 0; c.glow += (target - c.glow) * 0.05; c.lines.opacity = 0.12 + c.glow * 0.75; c.stars.opacity = 0.5 + c.glow * 0.5; c.stars.size = 3 + c.glow * 2.5; });
+  horseTick(now, t);
   renderer.render(scene, camera);
 }
 
@@ -1336,7 +1404,8 @@ var loaded = 0;
 var fontsReady = (document.fonts && document.fonts.load) ? Promise.race([Promise.all([document.fonts.load('600 74px "Cormorant Garamond"', 'Овен Aries'), document.fonts.load('600 26px "Manrope"', '21')]), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
 var imgs = SIGNS.map(function (s) { return loadImage(s.img).then(function (im) { loaded++; $('loadBar').style.width = Math.round(loaded / N * 100) + '%'; return im; }); });
 Promise.all([fontsReady].concat(imgs)).then(function (res) {
-  buildFrames(res.slice(1)); view.theta = angleOf(bday ? signFor(bday.m, bday.d) : 0); tick(); finishLoading();
+  buildFrames(res.slice(1)); view.theta = bday ? angleOf(signFor(bday.m, bday.d)) : sunAngle(); tick(); finishLoading();
+  loadImage(SVITY + 'sonce.webp').then(buildSun).then(function () { return loadImage(SVITY + 'kin.webp'); }).then(buildHorse).catch(function () {});
 }).catch(function (err) { if (window.console) console.error('world:', err && (err.stack || err)); no3D(); });
 })();
 </script>
