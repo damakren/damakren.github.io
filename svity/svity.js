@@ -27,7 +27,10 @@ var WORLDS = [
     en: { n: 'Daily Horoscope 2027', d: 'A circle of twelve signs. Enter your birthday and see how your year begins.', p: 'horoskop2027/', h: '#en' } },
   { id: 'shch', pic: 'shchedryk.jpg', orb: 'k-shch.webp', till: '2027-01-15', season: { uk: 'Новорічне', en: 'New Year' },
     uk: { n: 'Щедрик, якого видно', d: 'Шибка, пісок і пісня. Заспівай, і шибка намалює твою ноту.', p: 'shchedryk/', h: '#uk' },
-    en: { n: 'Carol of the Bells, made visible', d: 'A windowpane, sand and a song. Sing, and the pane draws your note.', p: 'shchedryk/en/', h: '#en' } }
+    en: { n: 'Carol of the Bells, made visible', d: 'A windowpane, sand and a song. Sing, and the pane draws your note.', p: 'shchedryk/en/', h: '#en' } },
+  { id: 'selo', pic: 'selo.jpg', orb: 'k-selo.webp', till: '2027-01-15', season: { uk: 'Святкове', en: 'Holiday' },
+    uk: { n: 'Щедре село', d: 'Картина, у яку можна зайти: санчата, сніжки, ковзани, і все грає «Щедрика».', p: 'selo/', h: '' },
+    en: { n: 'The Bountiful Village', d: 'A picture you can walk into: a sled, snowballs, skates, and all of it plays the carol.', p: 'selo/en/', h: '' } }
 ];
 function url(w, l) { return SITE + w[l].p + INDEX + w[l].h; }
 
@@ -104,10 +107,28 @@ en: { w: 'A windowpane with sand on it. When the glass rings, the sand runs from
     ['Sing it all.', '“The whole song, with words” lights up every syllable, and little by little it grows light behind the pane.'],
     ['Want to play?', 'Open “Game” and slide your finger over the pane: the sand runs to where it’s quiet. With every quiet place the glass thaws, and a picture shows through. At the twelfth, a swallow brings a page from a book you pick, and you can send the picture as a card.']],
   t: ['The page can’t hear you? Open it in Chrome or Safari: inside Facebook or Instagram the microphone may be unavailable.', 'No sound on an iPhone? Turn silent mode off.'] }
+},
+selo: {
+uk: { w: 'Картина, у яку можна зайти: гори, село й зимові забави, і кожна грає «Щедрика». На свята тут вітаються, а решту року кличуть у гості.',
+  s: [['Роззирнись.', 'Веди пальцем по екрану. Торкнися співаків, кози, церкви чи вогню, біля якого гріються Крішна і Сковорода.'],
+    ['Сідай на санчата.', 'Веди пальцем ліворуч і праворуч та лови зірки: це ноти. Зловиш усі, і «Щедрик» прозвучить цілий.'],
+    ['Пограй.', 'Сніжки дзвенять об бурульки, ковзани лишають слід на льоду, а сніговик виростає з восьми дотиків. За кожну забаву дістанеш гостинець.'],
+    ['Спитай зорі.', 'Відкрий «Мій 2027» і торкнися свого знака: побачиш, що обіцяє рік і яким буде твій день народження.'],
+    ['Зазирни на ярмарок.', 'Там книжки, і в кожної двері у свій світ.'],
+    ['Поклич друга.', 'Жовта кнопка надішле цю картину від твого імені.']],
+  t: ['Немає звуку на iPhone? Вимкни беззвучний режим.', 'Музика: Микола Леонтович, суспільне надбання. Задум людський; картина, код і звук — ШІ.'] },
+en: { w: 'A picture you can walk into: mountains, a village and winter fun, and every game plays “Carol of the Bells.” On holidays people greet you here, and the rest of the year they invite you in.',
+  s: [['Look around.', 'Drag across the screen. Tap the singers, the goat, the church or the fire where Krishna and Skovoroda are getting warm.'],
+    ['Take the sled.', 'Slide your finger left and right and catch the stars: they are notes. Catch them all, and you hear the whole carol.'],
+    ['Play.', 'Snowballs ring against the icicles, the skates leave a trace on the ice, and a snowman grows out of eight taps. Every game ends with a treat.'],
+    ['Ask the stars.', 'Open “My 2027” and tap your sign: you’ll see what the year has for you and what kind of day your birthday will be.'],
+    ['Drop by the fair.', 'There are books, and each opens a world of its own.'],
+    ['Invite a friend.', 'The gold button sends this picture in your name.']],
+  t: ['No sound on an iPhone? Turn silent mode off.', 'Music: Mykola Leontovych, public domain. Human-imagined; the picture, the code and the sound by AI.'] }
 }
 };
 /* на комп'ютері замість пальців — мишка */
-var MOUSE = { uk: [['Веди пальцем по екрану', 'Тягни мишкою'], ['веди пальцем по шибці', 'веди мишкою по шибці'], ['Двома пальцями', 'Коліщатком']], en: [['Drag across the screen', 'Drag with the mouse'], ['slide your finger over the pane', 'move the mouse over the pane'], ['Drag to look', 'Drag with the mouse to look'], ['Pinch to move', 'Scroll to move']] };
+var MOUSE = { uk: [['Веди пальцем по екрану', 'Тягни мишкою'], ['веди пальцем по шибці', 'веди мишкою по шибці'], ['Двома пальцями', 'Коліщатком'], ['Веди пальцем ліворуч', 'Веди мишкою ліворуч'], ['восьми дотиків', 'восьми клацань']], en: [['Drag across the screen', 'Drag with the mouse'], ['slide your finger over the pane', 'move the mouse over the pane'], ['Drag to look', 'Drag with the mouse to look'], ['Pinch to move', 'Scroll to move'], ['Slide your finger left', 'Move the mouse left'], ['eight taps', 'eight clicks']] };
 function hand(x, l) { return touch ? x : MOUSE[l].reduce(function (t, m) { return t.replace(m[0], m[1]); }, x); }
 /* перша підказка: роззирнись → торкнись → нагадати про «i» */
 var COACH = {
@@ -159,7 +180,7 @@ var CSS = [
 /* світи — скляні кулі: у кожній свій світ */
 '.sv-worlds{background:linear-gradient(rgba(6,8,24,.90),rgba(6,8,24,.70) 30%,rgba(6,8,24,.78) 70%,rgba(6,8,24,.94)),url(' + OWN + 'zala.webp) 50% 100%/cover,#070a1c}',
 '.sv-ws{display:grid;gap:clamp(6px,1.6vh,16px);margin-top:clamp(12px,2.2vh,22px)}',
-'.sv-w{display:grid;grid-template-columns:clamp(92px,16.4vh,150px) 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;align-items:center;color:#fff;text-decoration:none;border-radius:70px 22px 22px 70px}',
+'.sv-w{display:grid;grid-template-columns:clamp(86px,13.4vh,150px) 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;align-items:center;color:#fff;text-decoration:none;border-radius:70px 22px 22px 70px}',
 '.sv-w img{grid-row:1/-1;width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;transition:transform .35s}',
 '.sv-w b{grid-column:2;grid-row:2;font:600 clamp(22px,6vw,28px)/1.08 var(--fd);color:var(--a);text-wrap:balance}.sv-vohon .sv-w b{font-weight:400}',
 '.sv-w span{grid-column:2;grid-row:3;font:400 15px/1.38 var(--fr);margin-top:4px;text-shadow:0 1px 6px #05060e}',
@@ -167,7 +188,7 @@ var CSS = [
 '.sv-w.me img{filter:saturate(.6) brightness(.72);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a)}.sv-w.me b,.sv-w.me span{opacity:.78}',
 'a.sv-w:hover img{transform:scale(1.05)}a.sv-w:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}',
 '@media(min-width:620px){.sv-ws{grid-template-columns:1fr 1fr;gap:26px 30px}}',
-'@media(min-width:900px) and (min-height:560px){.sv-ws{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}.sv-w{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;align-content:start;text-align:center;border-radius:22px}.sv-w img{grid-row:auto;width:min(100%,210px)}.sv-w b,.sv-w span,.sv-w i{grid-column:1;grid-row:auto}.sv-w b{margin-top:16px;font-size:26px}.sv-w i{justify-self:center}}',
+'@media(min-width:900px) and (min-height:560px){.sv-ws{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:26px}.sv-w{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;align-content:start;text-align:center;border-radius:22px}.sv-w img{grid-row:auto;width:min(100%,210px)}.sv-w b,.sv-w span,.sv-w i{grid-column:1;grid-row:auto}.sv-w b{margin-top:16px;font-size:24px}.sv-w i{justify-self:center}}',
 '@media(max-height:500px){.sv-w{grid-template-columns:96px 1fr}.sv-w span{font-size:14px}}',
 '@media(min-width:760px) and (min-height:600px){.sv{margin:auto;width:min(92vw,720px);height:fit-content;max-height:90vh;border:1px solid var(--ln);border-radius:22px}.sv.wide{width:min(94vw,1100px)}.sv-in{padding:22px 30px 30px}.sv{font-size:17px}}',
 /* двері: зала зі скляною кулею, у кулі — обраний світ; летимо всередину, а сторінка тим часом вантажиться. Куля на картині: центр 47,95 % × 33,98 %, півосі 25,5 % × 17,8 % */
