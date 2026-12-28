@@ -28,18 +28,21 @@ var WORLDS = [
   { id: 'shch', pic: 'shchedryk.jpg', orb: 'k-shch.webp', till: '2027-01-15', season: { uk: 'Новорічне', en: 'New Year' },
     uk: { n: 'Щедрик, якого видно', d: 'Шибка, пісок і пісня. Заспівай, і шибка намалює твою ноту.', p: 'shchedryk/', h: '#uk' },
     en: { n: 'Carol of the Bells, made visible', d: 'A windowpane, sand and a song. Sing, and the pane draws your note.', p: 'shchedryk/en/', h: '#en' } },
-  { id: 'selo', pic: 'selo.jpg', orb: 'k-selo.webp', till: '2027-01-15', season: { uk: 'Святкове', en: 'Holiday' },
-    uk: { n: 'Щедре село', d: 'Картина, у яку можна зайти: санчата, сніжки, ковзани, і все грає «Щедрика».', p: 'selo/', h: '' },
-    en: { n: 'The Bountiful Village', d: 'A picture you can walk into: a sled, snowballs, skates, and all of it plays the carol.', p: 'selo/en/', h: '' } }
+  { id: 'selo', pic: 'selo.jpg', orb: 'k-selo.webp',
+    uk: { n: 'Щедре село', d: 'Картина, у яку можна зайти. Чотири пори року, і в кожної свої забави та пісні.', p: 'selo/', h: '' },
+    en: { n: 'The Bountiful Village', d: 'A picture you can walk into: four seasons, each with games and songs of its own.', p: 'selo/en/', h: '' } },
+  { id: 'sut', pic: 'k-sut.webp', orb: 'k-sut.webp',
+    uk: { n: 'СУТЬ', d: 'Десять ночей біля вогню й питання, хто настроїв усе. Твір у роботі.', p: 'sut/', h: '' },
+    en: { n: 'The Essence', d: 'Ten nights by the fire, and the question of who tuned it all. A work in progress.', p: 'sut/en/', h: '' } }
 ];
 function url(w, l) { return SITE + w[l].p + INDEX + w[l].h; }
 
 /* ---------- слова ---------- */
 var UI = {
 uk: { info: 'Що це і що тут робити', infoS: 'Що тут робити', worlds: 'Світи', worldsH: 'Світи Данила Макаренка', worldsP: 'Відкриваються просто тут, без реєстрації.',
-  here: 'Ти зараз тут', close: 'Закрити', ok: 'Зрозуміло', other: 'Інші світи', open: 'Відчиняю…', alt: 'Цей світ англійською: By the Fire' },
+  here: 'Ти зараз тут', close: 'Закрити', ok: 'Зрозуміло', other: 'Інші світи', kam: 'Спитати Камертона', open: 'Відчиняю…', alt: 'Цей світ англійською: By the Fire' },
 en: { info: 'What this is and what to do here', infoS: 'What to do', worlds: 'Worlds', worldsH: 'Worlds by Danylo Makarenko', worldsP: 'They open right here, no sign-up.',
-  here: 'You are here', close: 'Close', ok: 'Got it', other: 'Other worlds', open: 'Opening…', alt: 'This world in Ukrainian: Розмови біля вогню' }
+  here: 'You are here', close: 'Close', ok: 'Got it', other: 'Other worlds', kam: 'Ask the Tuning Fork', open: 'Opening…', alt: 'This world in Ukrainian: Розмови біля вогню' }
 };
 /* w — що це; s — кроки (третє — лише на свята); t — якщо щось не так */
 var SEASON = Date.now() < Date.parse('2027-01-15');
@@ -109,22 +112,38 @@ en: { w: 'A windowpane with sand on it. When the glass rings, the sand runs from
   t: ['The page can’t hear you? Open it in Chrome or Safari: inside Facebook or Instagram the microphone may be unavailable.', 'No sound on an iPhone? Turn silent mode off.'] }
 },
 selo: {
-uk: { w: 'Картина, у яку можна зайти: гори, село й зимові забави, і кожна грає «Щедрика». На свята тут вітаються, а решту року кличуть у гості.',
-  s: [['Роззирнись.', 'Веди пальцем по екрану. Торкнися співаків, кози, церкви чи вогню, біля якого гріються Крішна і Сковорода.'],
-    ['Сідай на санчата.', 'Веди пальцем ліворуч і праворуч та лови зірки: це ноти. Зловиш усі, і «Щедрик» прозвучить цілий.'],
-    ['Пограй.', 'Сніжки дзвенять об бурульки, ковзани лишають слід на льоду, а сніговик виростає з восьми дотиків. За кожну забаву дістанеш гостинець.'],
+uk: { w: 'Картина, у яку можна зайти. Тут минає цілий рік: узимку санчата й вертеп, навесні писанки, на Купала вінки й вогонь, у серпні Чумацький Шлях, восени весілля Свічки. І в кожного свята своя пісня.',
+  s: [['Роззирнись.', 'Веди пальцем по екрану. Торкнися людей, сонця, церкви чи вогню, біля якого гріються Крішна і Сковорода.'],
+    ['Обери пору року.', 'Чотири вкладки над забавами: «Зима», «Весна», «Літо», «Осінь». Натисни, і все село зміниться.'],
+    ['Пограй.', 'Під вкладками забави саме цієї пори. За кожну дістанеш гостинець.'],
+    ['Спустися в криницю.', 'П’ять знахідок, п’ять епох, а на дні жива Трипільська доба.'],
     ['Спитай зорі.', 'Відкрий «Мій 2027» і торкнися свого знака: побачиш, що обіцяє рік і яким буде твій день народження.'],
     ['Зазирни на ярмарок.', 'Там книжки, і в кожної двері у свій світ.'],
     ['Поклич друга.', 'Жовта кнопка надішле цю картину від твого імені.']],
-  t: ['Немає звуку на iPhone? Вимкни беззвучний режим.', 'Музика: Микола Леонтович, суспільне надбання. Задум людський; картина, код і звук — ШІ.'] },
-en: { w: 'A picture you can walk into: mountains, a village and winter fun, and every game plays “Carol of the Bells.” On holidays people greet you here, and the rest of the year they invite you in.',
-  s: [['Look around.', 'Drag across the screen. Tap the singers, the goat, the church or the fire where Krishna and Skovoroda are getting warm.'],
-    ['Take the sled.', 'Slide your finger left and right and catch the stars: they are notes. Catch them all, and you hear the whole carol.'],
-    ['Play.', 'Snowballs ring against the icicles, the skates leave a trace on the ice, and a snowman grows out of eight taps. Every game ends with a treat.'],
+  t: ['Немає звуку на iPhone? Вимкни беззвучний режим.', 'Музика: народні пісні, Микола Леонтович, Микола Лисенко, суспільне надбання. Задум людський; картина, код і звук — ШІ.'] },
+en: { w: 'A picture you can walk into, where a whole year goes by: a sled and carols in winter, painted eggs in spring, wreaths and a bonfire on Kupala Night, the Milky Way in August, the Candle’s Wedding in autumn. And every feast has a song of its own.',
+  s: [['Look around.', 'Drag across the screen. Tap the people, the sun, the church or the fire where Krishna and Skovoroda are getting warm.'],
+    ['Pick a season.', 'There are four tabs above the games: “Winter,” “Spring,” “Summer,” “Autumn.” Tap one and the whole village changes.'],
+    ['Play.', 'Under the tabs are the games of that season. Every one ends with a treat.'],
+    ['Go down the well.', 'Five finds, five ages, and at the bottom the Trypillia age comes alive.'],
     ['Ask the stars.', 'Open “My 2027” and tap your sign: you’ll see what the year has for you and what kind of day your birthday will be.'],
     ['Drop by the fair.', 'There are books, and each opens a world of its own.'],
     ['Invite a friend.', 'The gold button sends this picture in your name.']],
-  t: ['No sound on an iPhone? Turn silent mode off.', 'Music: Mykola Leontovych, public domain. Human-imagined; the picture, the code and the sound by AI.'] }
+  t: ['No sound on an iPhone? Turn silent mode off.', 'Music: folk songs, Mykola Leontovych, Mykola Lysenko, public domain. Human-imagined; the picture, the code and the sound by AI.'] }
+},
+sut: {
+uk: { w: 'Тут живе Твір «СУТЬ. Хто настроїв ВСЕ»: десять ночей біля вогню, і в кожної своє питання. Щойно ніч буде готова, її можна буде прочитати просто тут.',
+  s: [['Торкнися пластини.', 'Прозвучить нова нота, і пісок збіжиться туди, де пластина мовчить. Так звук креслить візерунки.'],
+    ['Відкрий сувій.', 'Кожна смуга внизу — це ніч, і вона завдовжки зі справжню. Торкнися її: там питання, дослід, який можна зробити вдома, і що з цього вже доведено.'],
+    ['Шукай світло.', 'Тепле вікно в смузі означає, що цю ніч уже можна читати.'],
+    ['Не проґав виходу.', 'Унизу є посилання на сторінку автора в Amazon. Натисни там Follow, і Amazon напише сам.']],
+  t: ['Немає звуку на iPhone? Вимкни беззвучний режим.', 'Задум людський; картина, код і звук — ШІ.'] },
+en: { w: 'This is the home of “THE ESSENCE. Who Tuned It ALL”: ten nights by the fire, each with a question of its own. As soon as a night is ready, you can read it right here.',
+  s: [['Tap the plate.', 'A new note sounds, and the sand runs to where the plate is silent. That’s how sound draws.'],
+    ['Open a scroll.', 'Each band below is a night, as long as the real one. Tap it for a question, an experiment you can do at home, and what has been proven so far.'],
+    ['Look for a light.', 'A warm window in a band means that night is ready to read.'],
+    ['Know when it’s out.', 'There’s a link to the author’s Amazon page below. Tap Follow there, and Amazon will let you know.']],
+  t: ['No sound on an iPhone? Turn silent mode off.', 'Human-imagined; the picture, the code and the sound by AI.'] }
 }
 };
 /* на комп'ютері замість пальців — мишка */
@@ -140,6 +159,7 @@ en: { drag: ['Drag across the screen to look around', 'Drag with the mouse to lo
 var I_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.6" r="1.5" class="f"/><path d="M12 11v7"/></svg>',
   I_RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="7.8" r="1.25" class="f"/><path d="M12 11.300v5.400"/></svg>',
   I_WORLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M8.1 14.6c-3.4 2-5.6 3.8-5 4.7.8 1.2 6-1 11.500-4.700s9.200-7.700 8.400-8.900c-.6-.9-3.200-.2-6.600 1.500"/></svg>',
+  I_KAM = '<svg class="kmf" viewBox="0 0 64 64" aria-hidden="true"><g class="km-v"><path d="M24 5v15a8 8 0 0 0 16 0V5" fill="none" stroke="#1b2a3c" stroke-width="8.500" stroke-linecap="round"/><path d="M24 5v15a8 8 0 0 0 16 0V5" fill="none" stroke="#dfe7ee" stroke-width="5" stroke-linecap="round"/></g><path d="M32 28v10" stroke="#1b2a3c" stroke-width="8"/><path d="M32 28v10" stroke="#c3ced8" stroke-width="4.500"/><rect x="10" y="37" width="44" height="23" rx="5" fill="#b9762f" stroke="#1b2a3c" stroke-width="2"/><path d="M13 41.500h38" stroke="#8c1d28" stroke-width="3" stroke-dasharray="3 2.500"/><circle cx="24" cy="51" r="4.600" fill="#1b2a3c"/><circle cx="40" cy="51" r="4.600" fill="#1b2a3c"/><circle cx="25" cy="50" r="1.900" fill="#ffe09a"/><circle cx="41" cy="50" r="1.900" fill="#ffe09a"/></svg>',
   I_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var CSS = [
 '.sv,.sv-btns,.sv-irow,.sv-coach{--a:var(--gold);--on1:var(--on-gold);--in:var(--ink);--mu:var(--ink-dim);--ln:var(--line);--fd:var(--display);--fr:var(--serif);--fu:var(--ui);--bg:#0c0b18;--gl:rgba(12,10,22,.58)}',
@@ -151,6 +171,7 @@ var CSS = [
 '.sv-b.i{width:42px;padding:0}',
 '.sv-b svg,.sv-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.sv-b svg .f{fill:currentColor;stroke:none}',
 '.sv-b.i svg{stroke-width:2.2;color:var(--a)}',
+'.sv-b.i .kmf{width:34px;height:34px;stroke:none;fill:none;margin-top:-2px}.kmf{stroke:none}',
 '.sv-b:active{background:var(--ln)}',
 '.hud .sv-btns{order:1}.hud .btns{order:2}',
 '@media(max-width:999px){.hud{flex-wrap:wrap;row-gap:8px!important}.hud .sv-btns{order:3;flex-basis:100%;justify-content:flex-end}body:has(#intro:not([hidden])) .hud .sv-btns{display:none}}',
@@ -188,7 +209,8 @@ var CSS = [
 '.sv-w.me img{filter:saturate(.6) brightness(.72);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a)}.sv-w.me b,.sv-w.me span{opacity:.78}',
 'a.sv-w:hover img{transform:scale(1.05)}a.sv-w:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}',
 '@media(min-width:620px){.sv-ws{grid-template-columns:1fr 1fr;gap:26px 30px}}',
-'@media(min-width:900px) and (min-height:560px){.sv-ws{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:26px}.sv-w{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;align-content:start;text-align:center;border-radius:22px}.sv-w img{grid-row:auto;width:min(100%,210px)}.sv-w b,.sv-w span,.sv-w i{grid-column:1;grid-row:auto}.sv-w b{margin-top:16px;font-size:24px}.sv-w i{justify-self:center}}',
+'@media(min-width:900px){.sv-ws{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 26px}.sv-w{grid-template-columns:116px 1fr}.sv-w b{font-size:23px}}',
+'@media(min-width:900px) and (min-height:780px){.sv-ws{gap:26px 18px;margin-top:24px}.sv-w{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;align-content:start;text-align:center;border-radius:22px}.sv-w img{grid-row:auto;width:min(100%,166px)}.sv-w b,.sv-w span,.sv-w i{grid-column:1;grid-row:auto}.sv-w b{margin-top:12px;font-size:24px}.sv-w i{justify-self:center}}',
 '@media(max-height:500px){.sv-w{grid-template-columns:96px 1fr}.sv-w span{font-size:14px}}',
 '@media(min-width:760px) and (min-height:600px){.sv{margin:auto;width:min(92vw,720px);height:fit-content;max-height:90vh;border:1px solid var(--ln);border-radius:22px}.sv.wide{width:min(94vw,1100px)}.sv-in{padding:22px 30px 30px}.sv{font-size:17px}}',
 /* двері: зала зі скляною кулею, у кулі — обраний світ; летимо всередину, а сторінка тим часом вантажиться. Куля на картині: центр 47,95 % × 33,98 %, півосі 25,5 % × 17,8 % */
@@ -231,7 +253,7 @@ function label() {
 }
 function buttons() {
   var hud = document.querySelector('.hud'), bar = document.querySelector('.bar'), box = el('div', 'sv-btns sv-' + HERE);
-  box.append(button('info', 'sv-b i', 'info', I_INFO), button('worlds', 'sv-b', 'worlds', I_WORLD, true));
+  box.append(button('kam', 'sv-b i', 'kam', I_KAM), button('info', 'sv-b i', 'info', I_INFO), button('worlds', 'sv-b', 'worlds', I_WORLD, true));
   box.addEventListener('keydown', function (e) { e.stopPropagation(); });
   if (hud) hud.insertBefore(box, hud.querySelector('.btns')); else if (bar) bar.insertBefore(box, bar.querySelector('.lang'));
   var rows = document.querySelectorAll('#intro .row'), last = rows[rows.length - 1], how = $('enterHow');
@@ -256,7 +278,7 @@ function make() {
 }
 function focus(q) { var e = box.querySelector(q); if (e) e.focus({ preventScroll: true }); }
 function act(what) {
-  if (what === 'close') box.close(); else if (what === 'worlds') show('worlds');
+  if (what === 'close') box.close(); else if (what === 'worlds') show('worlds'); else if (what === 'kam') { box.close(); kam(function (k) { k.open(); }); }
   else if (what.indexOf('tab-') === 0) { gTab = what.slice(4); draw(); focus('[aria-selected=true]'); }
   else if (what.indexOf('gl-') === 0) { gLang = what.slice(3); draw(); box.scrollTop = 0; focus('h2'); }
 }
@@ -268,7 +290,7 @@ function draw() {
   if (view === 'info') {
     var i = INFO[HERE][l];
     h = top(t.info) + '<p>' + esc(i.w) + '</p><ol class="sv-st">' + i.s.map(function (s) { return '<li><b>' + esc(s[0]) + '</b> ' + esc(hand(s[1], l)) + (s[2] && SEASON ? ' ' + esc(s[2]) : '') + '</li>'; }).join('') + '</ol><div class="sv-t">' + i.t.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
-      '</div><div class="sv-row"><button type="button" class="sv-go" data-do="close">' + t.ok + '</button><button type="button" class="sv-al" data-do="worlds">' + t.other + '</button></div>';
+      '</div><div class="sv-row"><button type="button" class="sv-go" data-do="close">' + t.ok + '</button><button type="button" class="sv-al" data-do="worlds">' + t.other + '</button><button type="button" class="sv-al" data-do="kam">' + t.kam + '</button></div>';
   } else if (view === 'worlds') {
     h = top(t.worldsH, t.worldsP) + '<div class="sv-ws">' + WORLDS.map(function (w) {
       var me = w.id === HERE, chip = me ? t.here : w.season && Date.now() < Date.parse(w.till) ? w.season[l] : '';
@@ -297,6 +319,14 @@ document.addEventListener('svity:go', function (e) { show('worlds'); var a = box
 window.addEventListener('keydown', function (e) { if (box && box.open) e.stopImmediatePropagation(); }, true);
 window.addEventListener('pageshow', function (e) { if (e.persisted && box) { box.querySelectorAll('.sv-door').forEach(function (d) { d.remove(); }); if (box.open) box.close(); } });
 
+/* ---------- Ші-Камертон: помічник усіх світів. Його файл вантажиться аж тоді, коли його покличуть ---------- */
+var kamS = null;
+function kam(f) {
+  if (window.KAMERTON) { if (f) f(window.KAMERTON); return; }
+  if (!kamS) { kamS = el('script'); kamS.src = OWN + 'kam.js'; kamS.onerror = function () { kamS.remove(); kamS = null; }; document.head.append(kamS); }
+  if (f) kamS.addEventListener('load', function () { if (window.KAMERTON) f(window.KAMERTON); });
+}
+
 /* ---------- «Як купити» (спільний текст із «Трьох доріг») ---------- */
 var gTab = '', gLang = '';
 function guide() {
@@ -313,7 +343,7 @@ function openGuide() {
   var s = el('script'); s.src = OWN + 'kupyty.js'; s.onload = function () { show('how'); }; s.onerror = function () { location.href = SITE + INDEX + '#' + L() + '-how'; }; document.head.append(s);
 }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-sv]'); if (!b) return; var k = b.getAttribute('data-sv'); e.preventDefault(); if (k === 'how') openGuide(); else show(k);
+  var b = e.target.closest && e.target.closest('[data-sv]'); if (!b) return; var k = b.getAttribute('data-sv'); e.preventDefault(); if (k === 'how') openGuide(); else if (k === 'kam') kam(function (K) { K.open(); }); else show(k);
 });
 
 /* ---------- перша підказка в 3D-світі ---------- */
@@ -355,5 +385,5 @@ function whenReady(f) {                                                 // св�
 
 buttons(); label(); whenReady(coach);
 new MutationObserver(function () { label(); if (box && box.open) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-window.SVITY = { show: show, how: openGuide, worlds: WORLDS };
+window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return WORLDS.filter(function (w) { return w.id === HERE; })[0][L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
 })();
