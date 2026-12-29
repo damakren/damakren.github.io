@@ -113,26 +113,26 @@ en: { w: 'A windowpane with sand on it. When the glass rings, the sand runs from
 },
 selo: {
 uk: { w: 'Картина, у яку можна зайти. Тут минає цілий рік: узимку санчата й вертеп, навесні писанки, на Купала вінки й вогонь, у серпні Чумацький Шлях, восени весілля Свічки. І в кожного свята своя пісня.',
-  s: [['Роззирнись.', 'Веди пальцем по екрану. Торкнися людей, сонця, церкви чи вогню, біля якого гріються Крішна і Сковорода.'],
-    ['Обери пору року.', 'Чотири вкладки над забавами: «Зима», «Весна», «Літо», «Осінь». Натисни, і все село зміниться.'],
-    ['Пограй.', 'Під вкладками забави саме цієї пори. За кожну дістанеш гостинець, а золота кнопка «Далі» поведе тебе до наступної забави, до наступного свята й так через увесь рік.'],
-    ['Навчися насправді.', 'Останнє слово в рядку пір року — «Гуртки». Там зошити з вишивання, гончарства, вузлів і ще шести справ: спершу пробуєш на екрані, а тоді робиш те саме своїми руками.'],
-    ['Підсядь до ватри.', 'Темна кнопка «Ватра» веде у вечірнє коло для дорослих: посидіти мовчки, настроїтися вдвох, послухати мотор, написати листа собі.'],
+  s: [['Озирнися.', 'Проведи пальцем убік. Посередині забави, ліворуч майдан і майстерні, праворуч ярмарок і ватра. Унизу завжди лише те, що є саме тут.'],
+    ['Обери пору року.', 'Слово над забавами каже, яка зараз пора. Торкнися його й обери іншу, і все село зміниться. А можна торкнутися й сонця в небі.'],
+    ['Пограй.', 'За кожну забаву дістанеш гостинець, а кнопка «Далі» поведе тебе до наступної забави, до наступного свята й так через увесь рік.'],
+    ['Навчися насправді.', 'Найдалі ліворуч — майстерні. Там коваль, гончар чи ткаля і зошити з вишивання, вузлів, писанки й інших справ: спершу пробуєш на екрані, а тоді робиш те саме своїми руками.'],
+    ['Підсядь до ватри.', 'Найдалі праворуч горить ватра, вечірнє коло для дорослих: посидіти мовчки, настроїтися вдвох, послухати мотор, написати листа собі.'],
     ['Спустися в криницю.', 'П’ять знахідок, п’ять епох, а на дні жива Трипільська доба.'],
     ['Спитай зорі.', 'Відкрий «Мій 2027» і торкнися свого знака: побачиш, що обіцяє рік і яким буде твій день народження.'],
-    ['Зазирни на ярмарок.', 'Там книжки, і в кожної двері у свій світ.'],
-    ['Поклич друга.', 'Жовта кнопка надішле цю картину від твого імені.']],
+    ['Зазирни на ярмарок.', 'Він одразу праворуч від дороги. Там книжки, і в кожної двері у свій світ.'],
+    ['Поклич друга.', 'На ярмарку торкнися «Привітати», і картина полетить від твого імені.']],
   t: ['Немає звуку на iPhone? Вимкни беззвучний режим.', 'Музика: народні пісні, Микола Леонтович, Микола Лисенко, суспільне надбання. Задум людський; картина, код і звук — ШІ.'] },
 en: { w: 'A picture you can walk into, where a whole year goes by: a sled and carols in winter, painted eggs in spring, wreaths and a bonfire on Kupala Night, the Milky Way in August, the Candle’s Wedding in autumn. And every feast has a song of its own.',
-  s: [['Look around.', 'Drag across the screen. Tap the people, the sun, the church or the fire where Krishna and Skovoroda are getting warm.'],
-    ['Pick a season.', 'There are four tabs above the games: “Winter,” “Spring,” “Summer,” “Autumn.” Tap one and the whole village changes.'],
-    ['Play.', 'Under the tabs are the games of that season. Every one ends with a treat. Then the golden “Next” button takes you to the next game, the next holiday and on through the whole year.'],
-    ['Learn the real thing.', 'The last word in the row of seasons is “Workshops.” There you’ll find books on embroidery, pottery, knots and six more crafts: you try it on the screen, then do the same with your own hands.'],
-    ['Sit down by the fire.', 'The dark “Vatra” button takes you to an evening circle for grown-ups: sit in silence, tune to each other, listen to an engine, write a letter to yourself.'],
+  s: [['Look around.', 'Swipe sideways. The games are in the middle, the Maidan and the workshops on the left, the fair and the Vatra on the right. The row at the bottom always shows only what’s right here.'],
+    ['Pick a season.', 'The word above the games names the season. Tap it, pick another, and the whole village changes. You can also tap the sun in the sky.'],
+    ['Play.', 'Every game ends with a treat. Then the “Next” button takes you to the next game, the next holiday and on through the whole year.'],
+    ['Learn the real thing.', 'The workshops are farthest to the left: a smith, a potter or a weaver, and books on embroidery, knots, pysanky and other crafts. You try it on the screen, then do the same with your own hands.'],
+    ['Sit down by the fire.', 'The Vatra burns farthest to the right, an evening circle for grown-ups: sit in silence, tune to each other, listen to an engine, write a letter to yourself.'],
     ['Go down the well.', 'Five finds, five ages, and at the bottom the Trypillia age comes alive.'],
     ['Ask the stars.', 'Open “My 2027” and tap your sign: you’ll see what the year has for you and what kind of day your birthday will be.'],
-    ['Drop by the fair.', 'There are books, and each opens a world of its own.'],
-    ['Invite a friend.', 'The gold button sends this picture in your name.']],
+    ['Drop by the fair.', 'It’s just to the right of the road. There are books, and each opens a world of its own.'],
+    ['Invite a friend.', 'At the fair, tap “Greet,” and the picture flies off in your name.']],
   t: ['No sound on an iPhone? Turn silent mode off.', 'Music: folk songs, Mykola Leontovych, Mykola Lysenko, public domain. Human-imagined; the picture, the code and the sound by AI.'] }
 },
 sut: {
@@ -169,6 +169,14 @@ vor: {
 uk: { w: 'Тут розказано, як в Україні колись зазирали наперед: на Катерини, на Андрія, на Святвечір, на Маланку й на Купала. А поруч чотири забавки, у яких відповідають зорі.', s: [['Обери вечір.', 'Першим стоїть той, що настане найраніше.'], ['Прочитай, що тоді робили.', 'Це справжні звичаї, записані етнографами.'], ['Зіграй у забавку.', 'Пес, чоботи, вінок або цибулини приведуть тебе до одного з дванадцяти знаків.']], t: ['Задум людський; код і звук — ШІ.'] },
 en: { w: 'This page tells how people in Ukraine once tried to glimpse the future: on St. Catherine’s Day, St. Andrew’s Eve, Christmas Eve, Malanka and Kupala Night. Beside the customs there are four games where the stars answer.', s: [['Choose an evening.', 'The one that comes soonest is first.'], ['Read what people did.', 'These are real customs written down by ethnographers.'], ['Play the game.', 'A dog, some boots, a wreath or twelve onions will lead you to one of the twelve signs.']], t: ['Human-imagined; the code and the sound by AI.'] }
 },
+ves: {
+uk: { w: 'Це весільний коровай на всю Україну. У кожному з восьми шматків свій край, свій звичай і своя коротка забава.', s: [['Торкнися шматка.', 'Прочитаєш, що робили на весіллі в тому краю, і одразу спробуєш.'], ['Збери весь коровай.', 'Пройдений шматок прикрашається барвінком. Коли їх стане вісім, коровай можна поділити між дітьми.'], ['Подаруй листівку.', 'Впиши імена молодят і збережи картинку. Імена нікуди не йдуть із телефона.']], t: ['Звичаї записали етнографи, а ігри наша вигадка.', 'Задум людський; код, малюнки і звук — ШІ.'] },
+en: { w: 'This is a wedding bread for all of Ukraine. Each of its eight slices holds one region, one custom and one short game.', s: [['Tap a slice.', 'You’ll read what people did at a wedding in that region, and then try it yourself.'], ['Collect the whole korovai.', 'A finished slice is decorated with periwinkle. When there are eight, you can share the bread among the children.'], ['Give a card.', 'Enter the couple’s names and save the picture. The names never leave your phone.']], t: ['The customs were written down by ethnographers; the games are our own.', 'Human-imagined; the code, the pictures and the sound by AI.'] }
+},
+krym: {
+uk: { w: 'Це двір кримських татар, корінного народу України. Тут їхні свята стоять поруч із нашими, вариться кава й росте орьнек.', s: [['Подивися на два кола.', 'Зовні наші свята, усередині кримськотатарські. Торкнися свята, і побачиш, з яким воно перегукується.'], ['Звари каву.', 'Мелена кава, холодна вода, гарячий пісок. Знімай, коли піна підніметься над краєм.'], ['Склади свою родину.', 'Кожна квітка в орьнеку означає людину. Познач, хто у вас є, і збережи візерунок.']], t: ['Задум людський; код, малюнки і звук — ШІ.'] },
+en: { w: 'This is a courtyard of the Crimean Tatars, an Indigenous people of Ukraine. Here their feasts stand beside ours, coffee is brewing and ornek is growing.', s: [['Look at the two rings.', 'Ukrainian feasts are on the outside, Crimean Tatar feasts on the inside. Tap one to see which feast answers it.'], ['Brew the coffee.', 'Ground coffee, cold water, hot sand. Take it off when the foam rises above the rim.'], ['Put your family together.', 'Each flower in ornek stands for a person. Mark who’s in your family and save the pattern.']], t: ['Human-imagined; the code, the pictures and the sound by AI.'] }
+},
 akord: {
 uk: { w: 'Це гра для двох на одному телефоні: для пари, для друзів, для мами й доньки. Два дні народження дають акорд, а настроюєте його ви самі.',
   s: [['Впишіть два дні народження.', 'Імена можна не писати. Дати нікуди не йдуть із телефона.'],
@@ -186,6 +194,10 @@ en: { w: 'This is a game for two people on one phone: a couple, friends, a mothe
 pravyla: {
 uk: { w: 'Тут коротко сказано, що в Щедрому селі гра, на що зважати вдома і що село знає про тебе.', s: [['Прочитай сторінку згори донизу.', 'На це піде хвилина.'], ['Щось не так?', 'Останній розділ каже, куди про це написати.']], t: [] },
 en: { w: 'This page says in short what’s a game in the Bountiful Village, what to mind at home and what the village knows about you.', s: [['Read the page from top to bottom.', 'It takes a minute.'], ['Something wrong?', 'The last section says where to write about it.']], t: [] }
+},
+doshka: {
+uk: { w: 'Це дошка, на якій люди продають, купують, пропонують поміч і просять про неї. Кожен папірець приколюють своїм знаком зодіаку.', s: [['Прочитай, що висить.', 'Угорі чотири оголошення господаря, а нижче три розділи. Нагальне й важливе висить першим.'], ['Відгукнися.', 'Торкнися папірця, а тоді «Відгукнутися». Твої слова й контакт побачить лише той, хто його приколов.'], ['Приколи своє.', 'Торкнися «Приколоти своє» і розкажи, що в тебе. Господар прочитає й приколе, а сторінка дасть номер, за яким ти побачиш відгуки.']], t: ['Домовилися? Відкрий «Моє оголошення» і торкнися «Збулося!». На дошці видно, скільки оголошень уже збулося.'] },
+en: { w: 'This is a board where people sell, buy, offer a hand and ask for one. Every note is pinned with its owner’s zodiac sign.', s: [['Read what’s up.', 'The host’s four notices hang at the top, and three sections follow. Urgent and important ones come first.'], ['Reply.', 'Touch a note, then “Reply”. Only the person who pinned it will see your words and contact.'], ['Pin your own.', 'Touch “Pin your own” and say what you have. The host reads it and pins it up, and the page gives you a number that opens the replies.']], t: ['Made a deal? Open “My notice” and touch “It came true!”. The board shows how many notices have come true.'] }
 },
 skrynka: {
 uk: { w: 'Це скринька, у яку кладуть листи до господаря села. Пошти питати не треба: відповідь прийде на цю саму сторінку.', s: [['Напиши листа.', 'Вибери, про що він, напиши кілька речень і торкнися «Далі».'], ['Покажи, що пише людина.', 'На малюнку стоять гуси, жаби, коти й глечики. Торкнися всіх, кого назвала сторінка, а тоді «Надіслати».'], ['Збережи номер.', 'Сторінка дасть номер із десяти літер і цифр. За ним прочитаєш відповідь у вкладці «Прочитати відповідь».']], t: ['Не видно малюнка? Торкнися «Не бачу малюнка», і сторінка попросить додати два числа.'] },
@@ -279,6 +291,8 @@ var CSS = [
 '.sv-coach.end s{display:none}.sv-coach.end{padding-left:20px;text-align:center}',
 '@keyframes sv-drag{to{transform:translateX(30px)}}@keyframes sv-tap{from{transform:scale(.4);opacity:1}to{transform:scale(1.25);opacity:0}}',
 'body.sv-c .hint{display:none}',
+  /* на телефоні перша підказка стоїть у небі, під значками, а не на вогнищі */
+  '@media(max-width:759px) and (min-height:501px){.sv-coach{top:calc(env(safe-area-inset-top,0px) + 112px)!important;bottom:auto!important}}',
 /* «Як купити» */
 '.sv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.sv-tabs button{border:1px solid var(--ln);background:none;color:var(--in);border-radius:20px;padding:10px 14px;font:700 14px/1.2 var(--fu);cursor:pointer}.sv-tabs [aria-selected=true]{background:var(--a);color:var(--on1);border-color:var(--a)}',
 '.sv details{border:1px solid var(--ln);border-radius:14px;margin-top:12px}.sv summary{cursor:pointer;padding:14px 16px;font:700 16px/1.3 var(--fu);list-style:none;display:flex;justify-content:space-between;gap:10px}.sv summary::-webkit-details-marker{display:none}.sv summary::after{content:"+";color:var(--a);font-size:20px;line-height:1}.sv [open]>summary::after{content:"–"}',
@@ -432,5 +446,5 @@ function whenReady(f) {                                                 // св�
 
 buttons(); label(); whenReady(coach);
 new MutationObserver(function () { label(); if (box && box.open) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return (WORLDS.filter(function (w) { return w.id === HERE; })[0] || ({ vor: { uk: { n: 'Як колись ворожили' }, en: { n: 'How They Told Fortunes' } }, akord: { uk: { n: 'Акорд двох' }, en: { n: 'A Chord for Two' } }, pravyla: { uk: { n: 'Правила й застереження' }, en: { n: 'Rules and Good to Know' } }, skrynka: { uk: { n: 'Скринька для листів' }, en: { n: 'The Letterbox' } } })[HERE] || { uk: { n: 'Гуртки Щедрого села' }, en: { n: 'Workshops in the Bountiful Village' } })[L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
+window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return (WORLDS.filter(function (w) { return w.id === HERE; })[0] || ({ ves: { uk: { n: 'Весілля' }, en: { n: 'The Wedding' } }, krym: { uk: { n: 'Кримський двір' }, en: { n: 'The Crimean Courtyard' } }, vor: { uk: { n: 'Як колись ворожили' }, en: { n: 'How They Told Fortunes' } }, akord: { uk: { n: 'Акорд двох' }, en: { n: 'A Chord for Two' } }, pravyla: { uk: { n: 'Правила й застереження' }, en: { n: 'Rules and Good to Know' } }, skrynka: { uk: { n: 'Скринька для листів' }, en: { n: 'The Letterbox' } }, doshka: { uk: { n: 'Дошка оголошень' }, en: { n: 'The Notice Board' } } })[HERE] || { uk: { n: 'Гуртки Щедрого села' }, en: { n: 'Workshops in the Bountiful Village' } })[L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
 })();
