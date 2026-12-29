@@ -165,6 +165,10 @@ en: { w: 'These are the exercise books of the Bountiful Village. Each holds one 
     ['Show a friend.', 'The “Send to a friend” button draws a card with your work and a code. Your friend points a phone camera at the code, and the same book opens.']],
   t: ['It’s easier to learn with the real rope, needle or glass lying next to your phone.', 'Human-imagined; the code, the pictures and the sound by AI.'] }
 },
+vor: {
+uk: { w: 'Тут розказано, як в Україні колись зазирали наперед: на Катерини, на Андрія, на Святвечір, на Маланку й на Купала. А поруч чотири забавки, у яких відповідають зорі.', s: [['Обери вечір.', 'Першим стоїть той, що настане найраніше.'], ['Прочитай, що тоді робили.', 'Це справжні звичаї, записані етнографами.'], ['Зіграй у забавку.', 'Пес, чоботи, вінок або цибулини приведуть тебе до одного з дванадцяти знаків.']], t: ['Задум людський; код і звук — ШІ.'] },
+en: { w: 'This page tells how people in Ukraine once tried to glimpse the future: on St. Catherine’s Day, St. Andrew’s Eve, Christmas Eve, Malanka and Kupala Night. Beside the customs there are four games where the stars answer.', s: [['Choose an evening.', 'The one that comes soonest is first.'], ['Read what people did.', 'These are real customs written down by ethnographers.'], ['Play the game.', 'A dog, some boots, a wreath or twelve onions will lead you to one of the twelve signs.']], t: ['Human-imagined; the code and the sound by AI.'] }
+},
 akord: {
 uk: { w: 'Це гра для двох на одному телефоні: для пари, для друзів, для мами й доньки. Два дні народження дають акорд, а настроюєте його ви самі.',
   s: [['Впишіть два дні народження.', 'Імена можна не писати. Дати нікуди не йдуть із телефона.'],
@@ -428,5 +432,5 @@ function whenReady(f) {                                                 // св�
 
 buttons(); label(); whenReady(coach);
 new MutationObserver(function () { label(); if (box && box.open) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return (WORLDS.filter(function (w) { return w.id === HERE; })[0] || ({ akord: { uk: { n: 'Акорд двох' }, en: { n: 'A Chord for Two' } }, pravyla: { uk: { n: 'Правила й застереження' }, en: { n: 'Rules and Good to Know' } }, skrynka: { uk: { n: 'Скринька для листів' }, en: { n: 'The Letterbox' } } })[HERE] || { uk: { n: 'Гуртки Щедрого села' }, en: { n: 'Workshops in the Bountiful Village' } })[L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
+window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return (WORLDS.filter(function (w) { return w.id === HERE; })[0] || ({ vor: { uk: { n: 'Як колись ворожили' }, en: { n: 'How They Told Fortunes' } }, akord: { uk: { n: 'Акорд двох' }, en: { n: 'A Chord for Two' } }, pravyla: { uk: { n: 'Правила й застереження' }, en: { n: 'Rules and Good to Know' } }, skrynka: { uk: { n: 'Скринька для листів' }, en: { n: 'The Letterbox' } } })[HERE] || { uk: { n: 'Гуртки Щедрого села' }, en: { n: 'Workshops in the Bountiful Village' } })[L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
 })();
