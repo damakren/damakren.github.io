@@ -115,7 +115,9 @@ selo: {
 uk: { w: 'Картина, у яку можна зайти. Тут минає цілий рік: узимку санчата й вертеп, навесні писанки, на Купала вінки й вогонь, у серпні Чумацький Шлях, восени весілля Свічки. І в кожного свята своя пісня.',
   s: [['Роззирнись.', 'Веди пальцем по екрану. Торкнися людей, сонця, церкви чи вогню, біля якого гріються Крішна і Сковорода.'],
     ['Обери пору року.', 'Чотири вкладки над забавами: «Зима», «Весна», «Літо», «Осінь». Натисни, і все село зміниться.'],
-    ['Пограй.', 'Під вкладками забави саме цієї пори. За кожну дістанеш гостинець.'],
+    ['Пограй.', 'Під вкладками забави саме цієї пори. За кожну дістанеш гостинець, а золота кнопка «Далі» поведе тебе до наступної забави, до наступного свята й так через увесь рік.'],
+    ['Навчися насправді.', 'Останнє слово в рядку пір року — «Гуртки». Там зошити з вишивання, гончарства, вузлів і ще шести справ: спершу пробуєш на екрані, а тоді робиш те саме своїми руками.'],
+    ['Підсядь до ватри.', 'Темна кнопка «Ватра» веде у вечірнє коло для дорослих: посидіти мовчки, настроїтися вдвох, послухати мотор, написати листа собі.'],
     ['Спустися в криницю.', 'П’ять знахідок, п’ять епох, а на дні жива Трипільська доба.'],
     ['Спитай зорі.', 'Відкрий «Мій 2027» і торкнися свого знака: побачиш, що обіцяє рік і яким буде твій день народження.'],
     ['Зазирни на ярмарок.', 'Там книжки, і в кожної двері у свій світ.'],
@@ -124,7 +126,9 @@ uk: { w: 'Картина, у яку можна зайти. Тут минає ц�
 en: { w: 'A picture you can walk into, where a whole year goes by: a sled and carols in winter, painted eggs in spring, wreaths and a bonfire on Kupala Night, the Milky Way in August, the Candle’s Wedding in autumn. And every feast has a song of its own.',
   s: [['Look around.', 'Drag across the screen. Tap the people, the sun, the church or the fire where Krishna and Skovoroda are getting warm.'],
     ['Pick a season.', 'There are four tabs above the games: “Winter,” “Spring,” “Summer,” “Autumn.” Tap one and the whole village changes.'],
-    ['Play.', 'Under the tabs are the games of that season. Every one ends with a treat.'],
+    ['Play.', 'Under the tabs are the games of that season. Every one ends with a treat. Then the golden “Next” button takes you to the next game, the next holiday and on through the whole year.'],
+    ['Learn the real thing.', 'The last word in the row of seasons is “Workshops.” There you’ll find books on embroidery, pottery, knots and six more crafts: you try it on the screen, then do the same with your own hands.'],
+    ['Sit down by the fire.', 'The dark “Vatra” button takes you to an evening circle for grown-ups: sit in silence, tune to each other, listen to an engine, write a letter to yourself.'],
     ['Go down the well.', 'Five finds, five ages, and at the bottom the Trypillia age comes alive.'],
     ['Ask the stars.', 'Open “My 2027” and tap your sign: you’ll see what the year has for you and what kind of day your birthday will be.'],
     ['Drop by the fair.', 'There are books, and each opens a world of its own.'],
@@ -144,6 +148,44 @@ en: { w: 'This is the home of “THE ESSENCE. Who Tuned It ALL”: ten nights by
     ['Look for a light.', 'A warm window in a band means that night is ready to read.'],
     ['Know when it’s out.', 'There’s a link to the author’s Amazon page below. Tap Follow there, and Amazon will let you know.']],
   t: ['No sound on an iPhone? Turn silent mode off.', 'Human-imagined; the picture, the code and the sound by AI.'] }
+},
+hurtky: {
+uk: { w: 'Це зошити Щедрого села. У кожному одна справжня навичка: спершу пробуєш її на екрані, а потім робиш те саме своїми руками.',
+  s: [['Обери зошит.', 'Торкнися обкладинки, а тоді кнопки «Розгорнути зошит». На полиці вгорі стоять зошити до сьогоднішнього свята, а внизу зібрано всі гуртки за порами року.'],
+    ['Спробуй.', 'На першій вкладці вправа. Роби те, що написано над малюнком, і зошит поставить оцінку, найвища — 12.'],
+    ['Прочитай візерунок.', 'Торкнися будь-якої частини візерунка, знака чи квітки: вона засвітиться й розповість, що означає.'],
+    ['Зроби вдома.', 'На другій вкладці написано, що приготувати і що робити крок за кроком. Коли вийде, натисни «Це вже зроблено!», і на обкладинці з’явиться зірка.'],
+    ['Покажи другові.', 'Кнопка «Надіслати другові» малює картку з твоєю роботою і кодом. Друг наведе на код камеру телефона, і відкриється той самий зошит.']],
+  t: ['Легше вчитися, коли справжня мотузка, голка чи склянка лежить поруч із телефоном.', 'Задум людський; код, малюнки і звук — ШІ.'] },
+en: { w: 'These are the exercise books of the Bountiful Village. Each holds one real skill: you try it on the screen, then do the same with your own hands.',
+  s: [['Pick a book.', 'Tap a cover, then the “Open the book” button. At the top of the shelf are the books for today’s feast, and below you’ll find all the workshops by season.'],
+    ['Try it.', 'The first tab is an exercise. Do what it says above the picture, and the book will give you a mark. The top one is 12.'],
+    ['Read the pattern.', 'Tap any part of a pattern, a sign or a flower: it lights up and tells you what it means.'],
+    ['Make it at home.', 'The second tab tells you what to get ready and what to do, step by step. When it works, tap “I’ve made it!” and a star will appear on the cover.'],
+    ['Show a friend.', 'The “Send to a friend” button draws a card with your work and a code. Your friend points a phone camera at the code, and the same book opens.']],
+  t: ['It’s easier to learn with the real rope, needle or glass lying next to your phone.', 'Human-imagined; the code, the pictures and the sound by AI.'] }
+},
+akord: {
+uk: { w: 'Це гра для двох на одному телефоні: для пари, для друзів, для мами й доньки. Два дні народження дають акорд, а настроюєте його ви самі.',
+  s: [['Впишіть два дні народження.', 'Імена можна не писати. Дати нікуди не йдуть із телефона.'],
+    ['Послухайте.', 'Кути між Сонцем і планетами стають співзвуччями. Торкніться рядка, і почуєте його окремо.'],
+    ['Настройтеся разом.', 'Покладіть телефон між собою. Кожен веде пальцем по своїй половині, доки звук не вирівняється, а візерунок не завмре.'],
+    ['Збережіть картинку.', 'Візерунок складається з ваших дат і ваших співзвуч.']],
+  t: ['Задум людський; код і звук — ШІ.'] },
+en: { w: 'This is a game for two people on one phone: a couple, friends, a mother and her daughter. Two birthdays give you a chord, and you tune it yourselves.',
+  s: [['Enter two birthdays.', 'Names are optional. The dates never leave your phone.'],
+    ['Listen.', 'The angles between the Sun and the planets become musical intervals. Tap a line to hear it on its own.'],
+    ['Tune together.', 'Put the phone between you. Each of you slides a finger on your own half until the sound goes smooth and the pattern stands still.'],
+    ['Save the picture.', 'The pattern is made of your dates and your intervals.']],
+  t: ['Human-imagined; the code and the sound by AI.'] }
+},
+pravyla: {
+uk: { w: 'Тут коротко сказано, що в Щедрому селі гра, на що зважати вдома і що село знає про тебе.', s: [['Прочитай сторінку згори донизу.', 'На це піде хвилина.'], ['Щось не так?', 'Останній розділ каже, куди про це написати.']], t: [] },
+en: { w: 'This page says in short what’s a game in the Bountiful Village, what to mind at home and what the village knows about you.', s: [['Read the page from top to bottom.', 'It takes a minute.'], ['Something wrong?', 'The last section says where to write about it.']], t: [] }
+},
+skrynka: {
+uk: { w: 'Це скринька, у яку кладуть листи до господаря села. Пошти питати не треба: відповідь прийде на цю саму сторінку.', s: [['Напиши листа.', 'Вибери, про що він, напиши кілька речень і торкнися «Далі».'], ['Покажи, що пише людина.', 'На малюнку стоять гуси, жаби, коти й глечики. Торкнися всіх, кого назвала сторінка, а тоді «Надіслати».'], ['Збережи номер.', 'Сторінка дасть номер із десяти літер і цифр. За ним прочитаєш відповідь у вкладці «Прочитати відповідь».']], t: ['Не видно малюнка? Торкнися «Не бачу малюнка», і сторінка попросить додати два числа.'] },
+en: { w: 'This is the box for letters to the host of the village. There’s no need to ask for an email: the answer comes to this very page.', s: [['Write a letter.', 'Choose what it’s about, write a few sentences and tap “Next.”'], ['Show that a person is writing.', 'There are geese, frogs, cats and jugs in the picture. Tap all the ones the page names, then “Send.”'], ['Keep the number.', 'The page gives you a number of ten letters and digits. With it you’ll read the answer in the tab “Read an answer.”']], t: ['Can’t see the picture? Tap “I can’t see the picture,” and the page will ask you to add two numbers.'] }
 }
 };
 /* на комп'ютері замість пальців — мишка */
@@ -176,6 +218,7 @@ var CSS = [
 '.hud .sv-btns{order:1}.hud .btns{order:2}',
 '@media(max-width:999px){.hud{flex-wrap:wrap;row-gap:8px!important}.hud .sv-btns{order:3;flex-basis:100%;justify-content:flex-end}body:has(#intro:not([hidden])) .hud .sv-btns{display:none}}',
 '@media(max-width:560px){.hud .sv-b{height:38px}.hud .sv-b.i{width:38px}}',
+'@media(max-width:365px){.bar .sv-btns{gap:5px}.bar .sv-b[data-sv=worlds]{width:42px;padding:0}.bar .sv-b[data-sv=worlds] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}',
 '.sv-irow{display:flex;flex-wrap:wrap;gap:8px}.sv-irow .btn{gap:7px}.sv-irow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;flex:none;margin-left:-3px}.sv-irow svg .f{fill:currentColor;stroke:none}',
 '@media(max-width:560px){.sv-irow{gap:6px}.sv-irow .btn{padding:0 11px;font-size:13.5px;gap:5px}.sv-irow svg{width:17px;height:17px}}@media(max-width:380px){.sv-irow{gap:5px}.sv-irow .btn{padding:0 9px;font-size:13px}}',
 'body:has(#intro:not([hidden])) .foot{visibility:hidden}',
@@ -385,5 +428,5 @@ function whenReady(f) {                                                 // св�
 
 buttons(); label(); whenReady(coach);
 new MutationObserver(function () { label(); if (box && box.open) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return WORLDS.filter(function (w) { return w.id === HERE; })[0][L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
+window.SVITY = { show: show, how: openGuide, worlds: WORLDS, kam: kam, here: HERE, name: function () { return (WORLDS.filter(function (w) { return w.id === HERE; })[0] || ({ akord: { uk: { n: 'Акорд двох' }, en: { n: 'A Chord for Two' } }, pravyla: { uk: { n: 'Правила й застереження' }, en: { n: 'Rules and Good to Know' } }, skrynka: { uk: { n: 'Скринька для листів' }, en: { n: 'The Letterbox' } } })[HERE] || { uk: { n: 'Гуртки Щедрого села' }, en: { n: 'Workshops in the Bountiful Village' } })[L()].n; }, info: function () { var l = L(), i = INFO[HERE][l]; return { w: i.w, s: i.s.map(function (x) { return [x[0], hand(x[1], l)]; }) }; } };
 })();
