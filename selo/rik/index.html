@@ -53,7 +53,7 @@ button,a,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display
 h1{margin:10px 0 16px;font:700 clamp(35px,10.6vw,66px)/1.06 var(--serif);letter-spacing:-.01em;color:#ffeec4;text-shadow:0 0 26px rgba(255,190,90,.42),0 2px 10px rgba(6,18,34,.9)}
 .go{display:block;width:min(100%,360px);margin:0 auto;min-height:62px;padding:10px 22px;border:0;border-radius:31px;background:var(--gold);color:var(--on-gold);font:700 25px/1.1 var(--serif);box-shadow:0 0 0 0 rgba(244,201,107,.55);animation:call 2.6s ease-out infinite}
 @keyframes call{70%,100%{box-shadow:0 0 0 20px rgba(244,201,107,0)}}
-#denB{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 16.5px/1.3 var(--ui);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#den .bd{flex-wrap:nowrap;gap:8px;margin-top:4px}#den .bd select{flex:1 1 0;min-width:0}#den .bd #dnm{flex-grow:1.5}#dne{min-height:1.4em;margin:6px 0 0;color:#ffb9a8;font:600 15px/1.4 var(--ui)}#den .dn{margin:4px 0 0;font-size:15.5px;color:var(--ink-dim)}
+#denB{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 10px;border:0;background:none;color:var(--ink);font:600 16.5px/1.3 var(--ui);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#den .bd,#panel .bd3{flex-wrap:nowrap;gap:8px;margin-top:4px}#den .bd select,.bd3 select{flex:1 1 0;min-width:0}#den .bd #dnm,.bd3 #zm{flex-grow:1.5}#zer{margin:6px 0 0;font:600 15px/1.35 var(--ui);color:#ffd2a0}#zer:empty{display:none}#dne{min-height:1.4em;margin:6px 0 0;color:#ffb9a8;font:600 15px/1.4 var(--ui)}#den .dn{margin:4px 0 0;font-size:15.5px;color:var(--ink-dim)}
 .note{max-width:34em;margin:14px auto 0;font:400 15.5px/1.45 var(--serif);color:var(--ink-dim)}
 .vic{margin-top:14px;font:600 19px/1.3 var(--display)}.u1{color:#8accff}.u2{color:#ffdc55}
 #lobby.open{opacity:0;pointer-events:none}#lobby.open img{transform:scale(3.4)}#lobby.open .wish{opacity:0;transform:translateY(26px)}
@@ -165,7 +165,7 @@ dialog h2{font:700 25px/1.2 var(--serif);color:#ffe6ae;margin-bottom:8px}dialog 
 <dialog id="den"><h2></h2><form method="dialog"><div class="row bd"><select id="dnd"></select><select id="dnm"></select><select id="dny"></select></div><p id="dne" role="alert"></p><p class="dn"></p><div class="row"><button type="submit" class="btn on" id="dnO"></button><button type="button" class="btn" id="dnX"></button></div></form></dialog>
 <dialog id="send"><h2></h2><p></p><form method="dialog"><label for="who"></label><input id="who" maxlength="40" autocomplete="name" enterkeyhint="send"><p id="ok" role="status"></p><div class="row"><button type="submit" class="btn on" id="sendB"></button><button type="button" class="btn" id="sendX"></button></div></form></dialog>
 <noscript><p style="position:fixed;z-index:9;left:16px;right:16px;top:70px;text-align:center">Щоб картина відчинилася, увімкни JavaScript.</p></noscript>
-<script src="../selo.js?8e2779fd"></script>
+<script src="../selo.js?2d274fb4"></script>
 <script src="https://damakren.github.io/svity/svity.js" data-world="selo" defer></script>
 </body>
 </html>

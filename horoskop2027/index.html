@@ -249,7 +249,7 @@ body:has(#intro:not([hidden])):not(:has(#card:not([hidden]),#list:not([hidden]),
   #intro .row { justify-content: center; gap: 0 20px; margin-top: 6px; }
   #intro .row .primary, #bdForm .primary { flex: 1 0 100%; min-height: 54px; font-size: 17px; justify-content: center; }
   #intro .row .btn:not(.primary) { background: none; border-color: transparent; box-shadow: none; padding: 0 2px; min-height: 46px; font-size: 15px; }
-  #bdForm select { flex: 1 1 30%; height: 50px; } #bdForm #bdMonth { flex-basis: 55%; }
+  #bdForm select { flex: 1 1 22%; min-width: 0; height: 50px; } #bdForm #bdMonth { flex-basis: 36%; }
   #bdForm .primary { margin-top: 4px; }
 }
 @media (min-width: 700px) and (orientation: portrait) { #intro h1 { font-size: 52px; } #intro p { font-size: 20px; } #intro .inner { padding-bottom: 40px; } }
@@ -322,6 +322,7 @@ body:has(#intro:not([hidden])):not(:has(#card:not([hidden]),#list:not([hidden]),
       <label for="bdDay" data-t="bdLabel"></label>
       <select id="bdDay" aria-label="День"></select>
       <select id="bdMonth" aria-label="Місяць"></select>
+      <select id="bdYear" aria-label="Рік"></select>
       <button class="btn primary" type="submit" data-t="bdGo"></button>
     </form>
     <div class="row">
@@ -925,6 +926,8 @@ function dayIndex(m, d) { var dim = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
 
 /* ---------- форма дня народження ---------- */
 function fillForm() {
+  var ys = $('bdYear'), yv = ys.value, y1 = new Date().getFullYear(), yl = W.lang === 'uk' ? 'Рік' : 'Year'; if (!yv) try { yv = (JSON.parse(sessionStorage.getItem('den')) || [''])[0] || ''; } catch (e) {}
+  ys.setAttribute('aria-label', yl); ys.innerHTML = '<option value="">' + yl + '</option>'; for (var j = 0; j < 107; j++) ys.insertAdjacentHTML('beforeend', '<option>' + (y1 - j) + '</option>'); ys.value = yv;
   var ds = $('bdDay'), ms = $('bdMonth'), mv = ms.value, dv = ds.value;
   ds.innerHTML = ''; for (var i = 1; i <= 31; i++) ds.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + i + '</option>');
   ms.innerHTML = D.months[W.lang].map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('');
@@ -934,7 +937,7 @@ fillForm();
 $('bdForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var d = +$('bdDay').value, m = +$('bdMonth').value; if (m === 2 && d > 29) d = 28;
-  bday = { d: d, m: m }; try { var a0 = JSON.parse(sessionStorage.getItem('den')) || [0]; sessionStorage.setItem('den', JSON.stringify([a0[1] === m && a0[2] === d ? a0[0] : 0, m, d])); } catch (x) {} W.track('birthday');
+  bday = { d: d, m: m }; try { var a0 = JSON.parse(sessionStorage.getItem('den')) || [0]; sessionStorage.setItem('den', JSON.stringify([+$('bdYear').value || 0, m, d])); } catch (x) {} W.track('birthday');
   enter(true); openSign(signFor(m, d), true);
 });
 
